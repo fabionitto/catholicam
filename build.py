@@ -748,6 +748,122 @@ for v, body in sections:
 
 def prayer_text(t):
     return "".join(f"<p>{esc(par).replace(chr(10), '<br>')}</p>" for par in t.split("\n\n"))
+
+# ---------------------------------------------------------------- orações em latim (folha iluminada)
+# Textos e tradução linha por linha: _src/oracoes_latim.json. Arte (moldura, capitulares, florão) e CSS próprios,
+# estáticos, em /assets/iluminura/ (só estas páginas carregam o latim.css, então o site.css não muda).
+LAT = json.loads((SRC / "oracoes_latim.json").read_text(encoding="utf-8"))
+LAT_DE = {v["pt"]: s for s, v in LAT.items() if v.get("pt")}
+LAT_CSS = (ROOT / "assets" / "iluminura" / "latim.css").read_text(encoding="utf-8")
+LAT_HEAD = f'<link rel="stylesheet" href="/assets/iluminura/latim.css?v={hashlib.sha256(LAT_CSS.encode()).hexdigest()[:10]}">\n'
+for _s, _v in LAT.items():
+    for _c in ("la", "sub", "h1", "titulo", "descricao", "linhas", "nota"):
+        assert _v.get(_c), f"oracoes_latim.json: falta {_c} em {_s}"
+    assert len(_v["titulo"]) <= 60, f"título longo demais (latim/{_s})"
+    assert len(_v["descricao"]) <= 160, f"descrição longa demais (latim/{_s})"
+    assert not _v.get("pt") or _v["pt"] in PRAYERS, f"latim/{_s}: oração {_v['pt']} não existe"
+def laturl(s=None): return "/oracoes/latim/" + (f"{s}/" if s else "")
+VR = re.compile(r"^([℣℟])\.?\s*")
+def lat_cap(t, cls="cap"):
+    """Capitular: a primeira letra vai numa caixa iluminada (continua texto, para busca e cópia)."""
+    return f'<span class="{cls}">{esc(t[0])}</span>{esc(t[1:])}'
+def lat_sheet(v):
+    """Folha de pergaminho: título, florão, texto com capitular e o Amen com capitular rubra."""
+    paras, cur = [], []
+    for ln in v["linhas"] + [None]:
+        if ln is None:
+            if cur: paras.append(cur); cur = []
+        else: cur.append(ln[0])
+    out, first = [], True
+    for par in paras:
+        lines = []
+        for t in par:
+            m = VR.match(t)
+            if first:
+                t = VR.sub("", t); m = None
+                body, first = lat_cap(t), False
+            elif m:
+                body = f'<span class="vr">{m.group(1)}.</span>' + esc(t[m.end():])
+            else:
+                body = esc(t)
+            body = re.sub(r"^(Oremus\.|Ave Maria…$)", r'<span class="rb">\1</span>', body)
+            lines.append((body, bool(m)))
+        verse = v.get("verso") or any(r for _, r in lines)
+        sep = "<br>" if verse else " "
+        out.append(('<p class="v">' if verse else "<p>") + sep.join(b for b, _ in lines) + "</p>")
+    amen = '<p class="illum-amen"><span class="cap">A</span><span class="m">men.</span></p>' if v.get("amen") else ""
+    return (f'<div class="illum" lang="la"><p class="illum-sub">{esc(v["sub"])}</p><p class="illum-t">{esc(v["la"])}</p>'
+            '<img class="illum-orn" src="/assets/iluminura/florao.svg" alt="" width="240" height="24">'
+            f'<div class="illum-x">{"".join(out)}</div>{amen}</div>')
+def lat_card(s):
+    v = LAT[s]
+    return (f'<a class="lat-card" href="{laturl(s)}"><span class="cap" aria-hidden="true">{esc(v["la"][0])}</span>'
+            f'<span><b>{esc(v["la"])}</b><small>{esc(v.get("nome") or P[v["pt"]]["t"])}</small></span></a>')
+LAT_IDX_T = "Orações em latim com tradução: Pater Noster, Ave Maria"
+LAT_IDX_D = ("As orações católicas em latim, cada uma numa página iluminada com tradução linha por linha: Pater Noster, "
+             "Ave Maria, Gloria Patri, Credo, Salve Regina e mais.")
+assert len(LAT_IDX_T) <= 60 and len(LAT_IDX_D) <= 160
+LAT_CRUMB = '<nav class="crumb" aria-label="Caminho"><a href="/">Início</a> › <a href="/oracoes/">Orações</a> › '
+for s, v in LAT.items():
+    path = laturl(s)
+    tab = ('<table class="lat-tab"><thead><tr><th scope="col">Latim</th><th scope="col">Português</th></tr></thead><tbody>'
+           + "".join(f'<tr><td lang="la">{esc(a)}</td><td>{esc(b)}</td></tr>' for a, b in (l for l in v["linhas"] if l))
+           + ('<tr><td lang="la">Amen.</td><td>Amém.</td></tr>' if v.get("amen") else "") + "</tbody></table>")
+    pt_link = ""
+    if v.get("pt"):
+        pt_link = (f'<p>A tradução acima é literal, para acompanhar o latim. O texto rezado no Brasil está na página '
+                   f'<a href="{purl(v["pt"])}">{esc(INFO[v["pt"]]["h1"])}</a>, com a origem e quando rezar.</p>')
+    outras = [o for o in LAT if o != s]
+    body = (f'<section class="view on" data-view="oracao-latim">\n'
+            f'{LAT_CRUMB}<a href="{laturl()}">Em latim</a> › {esc(v["la"])}</nav>\n'
+            f'<div class="stack"><h1>{esc(v["h1"])}</h1></div>\n'
+            f'{lat_sheet(v)}\n'
+            f'<div class="stack"><h2 id="traducao">Tradução, linha por linha</h2>{tab}{pt_link}</div>\n'
+            f'<div class="stack"><h2 id="sobre">Sobre esta oração</h2>' + "".join(f"<p>{linkify(esc(t))}</p>" for t in v["nota"])
+            + f'<p><a href="{laturl()}#pronuncia">Como pronunciar o latim da Igreja</a></p></div>\n'
+            f'<div class="stack lat-more"><h2 id="outras">Outras orações em latim</h2><div class="lat-grid">'
+            + "".join(lat_card(o) for o in outras) + f'</div><p><a href="{laturl()}">Todas as orações em latim</a></p></div>\n</section>')
+    lat_txt = " ".join(a for a in (l[0] for l in v["linhas"] if l)) + (" Amen." if v.get("amen") else "")
+    pt_txt = " ".join(b for b in (l[1] for l in v["linhas"] if l)) + (" Amém." if v.get("amen") else "")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": BASE + path, "name": v["h1"], "url": BASE + path, "description": v["descricao"], "inLanguage": "pt-BR",
+         "isPartOf": {"@id": BASE + "/#site"}, "mainEntity": {"@id": BASE + path + "#oracao"}},
+        {"@type": "CreativeWork", "@id": BASE + path + "#oracao", "name": v["la"], "genre": "Oração católica", "inLanguage": "la",
+         "text": lat_txt, "workTranslation": {"@type": "CreativeWork", "inLanguage": "pt-BR", "text": pt_txt},
+         "isPartOf": {"@id": BASE + "/#site"}},
+        crumbs_ld([("Início", "/"), ("Orações", "/oracoes/"), ("Em latim", laturl()), (v["la"], path)])]}
+    pages[path] = (page_head(full_title(v["titulo"]), v["descricao"], path, ld, LAT_HEAD) + "</head>\n<body>" + header_f
+                   + "\n\n" + body + "\n\n" + script_noqr)
+
+PRON = [("c antes de e, i, ae, oe", "tch: caelis = “tchélis”, pace = “pátche”"), ("c nos outros casos", "k: Credo = “Krédo”"),
+        ("g antes de e, i, ae, oe", "dj: Genetrix = “djénetrix”"), ("gn", "nh: agnus = “ánhus”, regnum = “rénhum”"),
+        ("sc antes de e, i", "ch: descendit = “dechéndit”"), ("ae, oe", "é: caeli = “tchéli”, proelio = “prélio”"),
+        ("ti antes de vogal", "tsi: gratia = “grátsia”"), ("h", "mudo, como em português; mihi e nihil soam “míki” e “níkil”"),
+        ("j, i", "i: Iesus = “Iésus”"), ("ch", "k: Christi = “Kristi”"), ("qu, gu antes de vogal", "o u é pronunciado: qui = “kuí”, sanguis = “sángüis”"),
+        ("x", "ks: excelsis = “ekschélsis”")]
+lat_idx = ('<section class="view on" data-view="oracoes-latim">\n'
+           f'{LAT_CRUMB}Em latim</nav>\n'
+           '<div class="stack"><h1>Orações em latim</h1><p class="lede">As orações católicas na língua da Igreja, cada uma numa folha '
+           'iluminada como as dos antigos livros de oração, com a tradução linha por linha e a página da oração em português.</p></div>\n'
+           '<div class="lat-grid">' + "".join(lat_card(s) for s in LAT) + '</div>\n'
+           '<div class="stack"><h2 id="por-que">Por que rezar em latim</h2>'
+           '<p>O latim é a língua oficial da Igreja de rito romano. O Concílio Vaticano II pediu que se conservasse o seu uso e que os fiéis '
+           'soubessem rezar e cantar em latim as partes da Missa que lhes cabem (Sacrosanctum Concilium, 36 e 54). Rezar as mesmas palavras '
+           'que os cristãos rezam há séculos, em todos os países, é um sinal da unidade da Igreja.</p>'
+           '<p>Não é preciso saber latim para começar: o Pai Nosso, a Ave Maria e o Glória ao Pai são curtos e, com a tradução ao lado, '
+           'logo se entende cada palavra.</p></div>\n'
+           '<div class="stack"><h2 id="pronuncia">Como pronunciar o latim da Igreja</h2>'
+           '<p>Na liturgia usa-se a pronúncia eclesiástica, de origem italiana. As vogais soam como em português e cada uma é pronunciada. '
+           'O que muda:</p><table class="pron"><tbody>'
+           + "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in PRON)
+           + '</tbody></table></div>\n'
+           '<p><a href="/oracoes/">Todas as orações católicas em português</a></p>\n</section>')
+pages[laturl()] = (page_head(full_title(LAT_IDX_T), LAT_IDX_D, laturl(), {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "name": "Orações em latim", "url": BASE + laturl(), "description": LAT_IDX_D, "inLanguage": "pt-BR", "isPartOf": {"@id": BASE + "/#site"}},
+    crumbs_ld([("Início", "/"), ("Orações", "/oracoes/"), ("Em latim", laturl())]),
+    {"@type": "ItemList", "name": "Orações em latim", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": LAT[s]["la"], "url": BASE + laturl(s)} for i, s in enumerate(LAT)]}]}, LAT_HEAD)
+    + "</head>\n<body>" + header_f + "\n\n" + lat_idx + "\n\n" + script_noqr)
 for k in PRAYERS:
     p, path, grp, info = P[k], purl(k), group_of[k], INFO[k]
     desc = info["descricao"]
@@ -773,8 +889,10 @@ for k in PRAYERS:
              + "".join(f"<p>{linkify(esc(t))}</p>" for t in info["historia"])
              + f'<p><b>Quando rezar:</b> {esc(info["quando"])}</p></div>\n')
     if info.get("latim"):
+        lat_link = (f'<p><a href="{laturl(LAT_DE[k])}">{esc(p["t"])} em latim ({esc(LAT[LAT_DE[k]]["la"])}): '
+                    'página ilustrada, com tradução linha por linha</a></p>') if k in LAT_DE else ""
         more += ('<div class="stack"><h2 id="latim">Em latim</h2>'
-                 f'<p class="latin" lang="la">{esc(info["latim"]).replace(chr(10), "<br>")}</p></div>\n')
+                 f'<p class="latin" lang="la">{esc(info["latim"]).replace(chr(10), "<br>")}</p>{lat_link}</div>\n')
     if info.get("faq"):
         more += ('<div class="stack"><h2 id="perguntas">Perguntas frequentes</h2>'
                  + "".join(f"<h3>{esc(q)}</h3><p>{linkify(esc(a))}</p>" for q, a in info["faq"]) + "</div>\n")

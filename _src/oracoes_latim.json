@@ -1,0 +1,355 @@
+{
+ "pater-noster": {
+  "pt": "pai", "la": "Pater Noster", "sub": "Oratio Dominica",
+  "h1": "Pai Nosso em latim (Pater Noster)",
+  "titulo": "Pai Nosso em latim: Pater Noster com tradução",
+  "descricao": "O Pai Nosso em latim (Pater Noster), o texto completo da Igreja numa página iluminada, com a tradução linha por linha e a origem da oração.",
+  "linhas": [
+   ["Pater noster, qui es in caelis,", "Pai nosso, que estais nos céus,"],
+   ["sanctificetur nomen tuum.", "santificado seja o vosso nome."],
+   ["Adveniat regnum tuum.", "Venha o vosso reino."],
+   ["Fiat voluntas tua, sicut in caelo et in terra.", "Seja feita a vossa vontade, assim na terra como no céu."],
+   ["Panem nostrum quotidianum da nobis hodie,", "O pão nosso de cada dia nos dai hoje,"],
+   ["et dimitte nobis debita nostra,", "e perdoai-nos as nossas dívidas,"],
+   ["sicut et nos dimittimus debitoribus nostris.", "assim como nós perdoamos aos nossos devedores."],
+   ["Et ne nos inducas in tentationem,", "E não nos deixeis cair em tentação,"],
+   ["sed libera nos a malo.", "mas livrai-nos do mal."]
+  ],
+  "amen": true,
+  "nota": [
+   "É a oração que o próprio Jesus ensinou aos discípulos (Mt 6,9-13; Lc 11,2-4). O texto latino segue o Evangelho de São Mateus na tradução da Vulgata, e é o que a Igreja reza na Missa e na Liturgia das Horas.",
+   "Onde o português diz “ofensas”, o latim diz “debita”, dívidas, como no Evangelho: o pecado é visto como uma dívida que só Deus pode perdoar."
+  ]
+ },
+ "ave-maria": {
+  "pt": "ave", "la": "Ave Maria", "sub": "Salutatio Angelica",
+  "h1": "Ave Maria em latim, com tradução",
+  "titulo": "Ave Maria em latim: texto completo com tradução",
+  "descricao": "A Ave Maria em latim, numa página iluminada, com a tradução linha por linha e a origem de cada parte: a saudação do anjo, a de Isabel e a súplica da Igreja.",
+  "linhas": [
+   ["Ave Maria, gratia plena,", "Ave Maria, cheia de graça,"],
+   ["Dominus tecum.", "o Senhor é convosco."],
+   ["Benedicta tu in mulieribus,", "Bendita sois vós entre as mulheres,"],
+   ["et benedictus fructus ventris tui, Iesus.", "e bendito é o fruto do vosso ventre, Jesus."],
+   null,
+   ["Sancta Maria, Mater Dei,", "Santa Maria, Mãe de Deus,"],
+   ["ora pro nobis peccatoribus,", "rogai por nós, pecadores,"],
+   ["nunc et in hora mortis nostrae.", "agora e na hora da nossa morte."]
+  ],
+  "amen": true,
+  "nota": [
+   "A primeira parte vem do Evangelho: a saudação do anjo Gabriel (Lc 1,28) e a de Isabel (Lc 1,42), às quais se juntou o nome de Jesus. A segunda parte, “Sancta Maria”, é a súplica que a Igreja acrescentou e que o Breviário de São Pio V fixou na forma atual em 1568.",
+   "No terço, a Ave Maria é rezada dez vezes em cada mistério. Rezá-la em latim é um bom primeiro passo para quem quer aprender as orações na língua da Igreja."
+  ]
+ },
+ "gloria-patri": {
+  "pt": "gloria", "la": "Gloria Patri", "sub": "Doxologia Minor",
+  "h1": "Glória ao Pai em latim (Gloria Patri)",
+  "titulo": "Glória ao Pai em latim: Gloria Patri com tradução",
+  "descricao": "O Glória ao Pai em latim (Gloria Patri), numa página iluminada, com a tradução linha por linha e a história desse louvor à Santíssima Trindade.",
+  "linhas": [
+   ["Gloria Patri, et Filio, et Spiritui Sancto.", "Glória ao Pai, e ao Filho, e ao Espírito Santo."],
+   ["Sicut erat in principio, et nunc, et semper,", "Como era no princípio, agora e sempre,"],
+   ["et in saecula saeculorum.", "e pelos séculos dos séculos."]
+  ],
+  "amen": true,
+  "nota": [
+   "É a pequena doxologia, um louvor curto à Santíssima Trindade. Os cristãos já a cantavam nos primeiros séculos, e ela ganhou força no século IV, quando a Igreja defendeu contra os arianos que o Filho é Deus como o Pai. A segunda parte, “Sicut erat in principio”, já era cantada no Ocidente no século VI.",
+   "Encerra cada salmo da Liturgia das Horas e cada dezena do terço, onde é seguida pela oração Ó meu Jesus."
+  ]
+ },
+ "signum-crucis": {
+  "pt": "sinal", "la": "Signum Crucis", "sub": "In nomine Patris",
+  "h1": "Sinal da Cruz em latim (In nomine Patris)",
+  "titulo": "Sinal da Cruz em latim: In nomine Patris",
+  "descricao": "O Sinal da Cruz em latim, “In nomine Patris, et Filii, et Spiritus Sancti”, numa página iluminada, com tradução e o sentido de cada palavra.",
+  "linhas": [
+   ["In nomine Patris, et Filii, et Spiritus Sancti.", "Em nome do Pai, e do Filho, e do Espírito Santo."]
+  ],
+  "amen": true,
+  "nota": [
+   "As palavras vêm do mandato de Jesus de batizar “em nome do Pai e do Filho e do Espírito Santo” (Mt 28,19). Diz-se “in nomine”, no singular: um só nome, porque Deus é um só em três Pessoas.",
+   "No século III, Tertuliano já contava que os cristãos marcavam a fronte com a cruz em todos os momentos do dia. Hoje o sinal abre e fecha a Missa, o terço e quase todas as orações."
+  ]
+ },
+ "credo": {
+  "pt": "credo", "la": "Credo", "sub": "Symbolum Apostolorum",
+  "h1": "Credo em latim (Símbolo dos Apóstolos)",
+  "titulo": "Credo em latim: Símbolo dos Apóstolos com tradução",
+  "descricao": "O Credo em latim (Symbolum Apostolorum), o texto completo numa página iluminada, com a tradução linha por linha de cada artigo da fé.",
+  "linhas": [
+   ["Credo in Deum Patrem omnipotentem,", "Creio em Deus Pai todo-poderoso,"],
+   ["Creatorem caeli et terrae.", "Criador do céu e da terra."],
+   ["Et in Iesum Christum, Filium eius unicum, Dominum nostrum,", "E em Jesus Cristo, seu único Filho, nosso Senhor,"],
+   ["qui conceptus est de Spiritu Sancto,", "que foi concebido do Espírito Santo,"],
+   ["natus ex Maria Virgine,", "nasceu da Virgem Maria,"],
+   ["passus sub Pontio Pilato,", "padeceu sob Pôncio Pilatos,"],
+   ["crucifixus, mortuus, et sepultus,", "foi crucificado, morto e sepultado,"],
+   ["descendit ad inferos,", "desceu à mansão dos mortos,"],
+   ["tertia die resurrexit a mortuis,", "ressuscitou ao terceiro dia dentre os mortos,"],
+   ["ascendit ad caelos,", "subiu aos céus,"],
+   ["sedet ad dexteram Dei Patris omnipotentis,", "está sentado à direita de Deus Pai todo-poderoso,"],
+   ["inde venturus est iudicare vivos et mortuos.", "donde há de vir a julgar os vivos e os mortos."],
+   null,
+   ["Credo in Spiritum Sanctum,", "Creio no Espírito Santo,"],
+   ["sanctam Ecclesiam catholicam,", "na santa Igreja Católica,"],
+   ["sanctorum communionem,", "na comunhão dos santos,"],
+   ["remissionem peccatorum,", "na remissão dos pecados,"],
+   ["carnis resurrectionem,", "na ressurreição da carne,"],
+   ["vitam aeternam.", "na vida eterna."]
+  ],
+  "amen": true,
+  "nota": [
+   "O Símbolo dos Apóstolos é o antigo símbolo batismal da Igreja de Roma: o resumo da fé que se pedia a quem ia ser batizado (Catecismo da Igreja Católica, 194). Chama-se “dos Apóstolos” porque resume fielmente a fé que eles pregaram.",
+   "É o Credo rezado no início do terço. Na Missa de domingo também se pode rezar o Credo Niceno-Constantinopolitano, mais longo."
+  ]
+ },
+ "salve-regina": {
+  "pt": "salve", "la": "Salve Regina", "sub": "Antiphona Beatae Mariae Virginis",
+  "h1": "Salve Rainha em latim (Salve Regina)",
+  "titulo": "Salve Rainha em latim: Salve Regina com tradução",
+  "descricao": "A Salve Rainha em latim (Salve Regina), numa página iluminada, com a tradução linha por linha e a história da antífona do século XI.",
+  "linhas": [
+   ["Salve, Regina, Mater misericordiae,", "Salve, Rainha, Mãe de misericórdia,"],
+   ["vita, dulcedo, et spes nostra, salve.", "vida, doçura e esperança nossa, salve."],
+   ["Ad te clamamus, exsules filii Hevae.", "A vós bradamos, os degredados filhos de Eva."],
+   ["Ad te suspiramus, gementes et flentes", "A vós suspiramos, gemendo e chorando"],
+   ["in hac lacrimarum valle.", "neste vale de lágrimas."],
+   ["Eia ergo, advocata nostra,", "Eia, pois, advogada nossa,"],
+   ["illos tuos misericordes oculos ad nos converte.", "esses vossos olhos misericordiosos a nós volvei."],
+   ["Et Iesum, benedictum fructum ventris tui,", "E Jesus, bendito fruto do vosso ventre,"],
+   ["nobis post hoc exsilium ostende.", "depois deste desterro nos mostrai."],
+   ["O clemens, O pia, O dulcis Virgo Maria.", "Ó clemente, ó piedosa, ó doce Virgem Maria."],
+   null,
+   ["℣. Ora pro nobis, sancta Dei Genetrix.", "℣. Rogai por nós, santa Mãe de Deus."],
+   ["℟. Ut digni efficiamur promissionibus Christi.", "℟. Para que sejamos dignos das promessas de Cristo."]
+  ],
+  "nota": [
+   "A Salve Regina surgiu no século XI e é atribuída ao monge Hermano Contracto. Foi cantada pelos monges ao fim do dia e se tornou uma das quatro grandes antífonas de Nossa Senhora da Liturgia das Horas.",
+   "No terço, é rezada no fim, depois dos cinco mistérios. A melodia gregoriana da Salve Regina é uma das mais conhecidas da Igreja."
+  ]
+ },
+ "o-mi-iesu": {
+  "pt": "fatima", "la": "O mi Iesu", "sub": "Oratio Fatimae",
+  "h1": "Ó meu Jesus em latim (O mi Iesu)",
+  "titulo": "Ó meu Jesus em latim: O mi Iesu com tradução",
+  "descricao": "A oração Ó meu Jesus em latim (O mi Iesu), ensinada em Fátima, numa página iluminada, com a tradução linha por linha e a sua origem.",
+  "linhas": [
+   ["O mi Iesu, dimitte nobis debita nostra,", "Ó meu Jesus, perdoai-nos as nossas dívidas,"],
+   ["libera nos ab igne inferni,", "livrai-nos do fogo do inferno,"],
+   ["conduc in caelum omnes animas,", "levai ao céu todas as almas,"],
+   ["praesertim illas quae maxime indigent misericordia tua.", "especialmente as que mais precisam da vossa misericórdia."]
+  ],
+  "amen": true,
+  "nota": [
+   "Nossa Senhora ensinou esta oração aos três pastorinhos em Fátima, em 13 de julho de 1917, e pediu que fosse rezada depois de cada mistério do terço. O original é em português; o texto latino é a tradução usada quando se reza o terço em latim.",
+   "No terço, vem logo depois do Gloria Patri, ao fim de cada dezena."
+  ]
+ },
+ "angele-dei": {
+  "pt": "anjo", "la": "Angele Dei", "sub": "Ad Angelum Custodem",
+  "h1": "Santo Anjo em latim (Angele Dei)",
+  "titulo": "Santo Anjo em latim: Angele Dei com tradução",
+  "descricao": "A oração ao Anjo da Guarda em latim (Angele Dei), numa página iluminada, com a tradução linha por linha e a sua origem medieval.",
+  "linhas": [
+   ["Angele Dei, qui custos es mei,", "Anjo de Deus, que és o meu guardião,"],
+   ["me tibi commissum pietate superna", "a mim, que te fui confiado pela bondade do céu,"],
+   ["illumina, custodi, rege et guberna.", "ilumina, guarda, rege e governa."]
+  ],
+  "amen": true,
+  "nota": [
+   "É uma oração de origem medieval, rezada há séculos pelas crianças e pelas famílias. A Igreja ensina que “desde a infância até à morte, a vida humana é acompanhada pela assistência e intercessão” dos anjos (Catecismo da Igreja Católica, 336).",
+   "A festa dos Santos Anjos da Guarda é celebrada em 2 de outubro."
+  ]
+ },
+ "veni-sancte-spiritus": {
+  "pt": "espirito", "la": "Veni, Sancte Spiritus", "sub": "Ad Spiritum Sanctum",
+  "h1": "Vinde, Espírito Santo, em latim (Veni, Sancte Spiritus)",
+  "titulo": "Vinde, Espírito Santo, em latim, com tradução",
+  "descricao": "A oração Vinde, Espírito Santo, em latim (Veni, Sancte Spiritus, reple), numa página iluminada, com o versículo, a oração final e a tradução.",
+  "linhas": [
+   ["Veni, Sancte Spiritus, reple tuorum corda fidelium,", "Vinde, Espírito Santo, enchei os corações dos vossos fiéis,"],
+   ["et tui amoris in eis ignem accende.", "e acendei neles o fogo do vosso amor."],
+   null,
+   ["℣. Emitte Spiritum tuum et creabuntur.", "℣. Enviai o vosso Espírito e tudo será criado."],
+   ["℟. Et renovabis faciem terrae.", "℟. E renovareis a face da terra."],
+   null,
+   ["Oremus. Deus, qui corda fidelium", "Oremos. Ó Deus, que instruístes os corações dos fiéis"],
+   ["Sancti Spiritus illustratione docuisti,", "com a luz do Espírito Santo,"],
+   ["da nobis in eodem Spiritu recta sapere,", "concedei-nos, no mesmo Espírito, saborear o que é reto"],
+   ["et de eius semper consolatione gaudere.", "e gozar sempre da sua consolação."],
+   ["Per Christum Dominum nostrum.", "Por Cristo, nosso Senhor."]
+  ],
+  "amen": true,
+  "nota": [
+   "A primeira parte é uma antiga antífona da liturgia de Pentecostes. O versículo vem do Salmo 103(104),30, e a oração final é a coleta da Missa votiva do Espírito Santo.",
+   "É rezada antes dos estudos, das reuniões, das decisões importantes e no começo de grupos de oração."
+  ]
+ },
+ "sancte-michael": {
+  "pt": "miguel", "la": "Sancte Michael", "sub": "Ad Sanctum Michaelem Archangelum",
+  "h1": "Oração a São Miguel em latim (Sancte Michael)",
+  "titulo": "Oração a São Miguel em latim: Sancte Michael",
+  "descricao": "A oração a São Miguel Arcanjo em latim (Sancte Michael Archangele), numa página iluminada, com a tradução linha por linha e a sua história.",
+  "linhas": [
+   ["Sancte Michael Archangele, defende nos in proelio;", "São Miguel Arcanjo, defendei-nos no combate;"],
+   ["contra nequitiam et insidias diaboli esto praesidium.", "sede a nossa proteção contra a maldade e as ciladas do demônio."],
+   ["Imperet illi Deus, supplices deprecamur:", "Que Deus o repreenda, humildemente vos pedimos;"],
+   ["tuque, Princeps militiae caelestis,", "e vós, Príncipe da milícia celeste,"],
+   ["Satanam aliosque spiritus malignos,", "a Satanás e aos outros espíritos malignos"],
+   ["qui ad perditionem animarum pervagantur in mundo,", "que andam pelo mundo para perder as almas,"],
+   ["divina virtute in infernum detrude.", "pela virtude divina, precipitai no inferno."]
+  ],
+  "amen": true,
+  "nota": [
+   "O Papa Leão XIII compôs esta oração e, em 1886, mandou rezá-la de joelhos ao fim das Missas rezadas, costume que durou até a reforma litúrgica. São João Paulo II pediu, em 1994, que os fiéis não a esquecessem.",
+   "O nome Miguel quer dizer “Quem como Deus?”. A festa dos arcanjos Miguel, Gabriel e Rafael é celebrada em 29 de setembro."
+  ]
+ },
+ "angelus": {
+  "pt": "angelus", "la": "Angelus Domini", "sub": "Ter in die",
+  "h1": "Angelus em latim, com tradução",
+  "titulo": "Angelus em latim: Angelus Domini com tradução",
+  "descricao": "O Angelus em latim (Angelus Domini nuntiavit Mariae), completo numa página iluminada, com os versículos, a oração final e a tradução.",
+  "linhas": [
+   ["℣. Angelus Domini nuntiavit Mariae.", "℣. O Anjo do Senhor anunciou a Maria."],
+   ["℟. Et concepit de Spiritu Sancto.", "℟. E ela concebeu do Espírito Santo."],
+   ["Ave Maria…", "Ave Maria…"],
+   null,
+   ["℣. Ecce ancilla Domini.", "℣. Eis aqui a serva do Senhor."],
+   ["℟. Fiat mihi secundum verbum tuum.", "℟. Faça-se em mim segundo a vossa palavra."],
+   ["Ave Maria…", "Ave Maria…"],
+   null,
+   ["℣. Et Verbum caro factum est.", "℣. E o Verbo se fez carne."],
+   ["℟. Et habitavit in nobis.", "℟. E habitou entre nós."],
+   ["Ave Maria…", "Ave Maria…"],
+   null,
+   ["℣. Ora pro nobis, sancta Dei Genetrix.", "℣. Rogai por nós, santa Mãe de Deus."],
+   ["℟. Ut digni efficiamur promissionibus Christi.", "℟. Para que sejamos dignos das promessas de Cristo."],
+   null,
+   ["Oremus. Gratiam tuam, quaesumus, Domine, mentibus nostris infunde;", "Oremos. Derramai, Senhor, vos pedimos, a vossa graça em nossas almas,"],
+   ["ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus,", "para que nós, que pelo anúncio do Anjo conhecemos a encarnação de Cristo, vosso Filho,"],
+   ["per passionem eius et crucem ad resurrectionis gloriam perducamur.", "por sua paixão e cruz sejamos levados à glória da ressurreição."],
+   ["Per eundem Christum Dominum nostrum.", "Pelo mesmo Cristo, nosso Senhor."]
+  ],
+  "amen": true,
+  "nota": [
+   "O Angelus lembra a Anunciação e a Encarnação do Filho de Deus. Desde a Idade Média é rezado três vezes ao dia, de manhã, ao meio-dia e ao fim da tarde, ao toque do sino. Em cada “Ave Maria…” reza-se a Ave Maria inteira.",
+   "No tempo da Páscoa, do Domingo da Ressurreição até Pentecostes, o Angelus é substituído pelo Regina Caeli."
+  ]
+ },
+ "regina-caeli": {
+  "pt": "regina", "la": "Regina Caeli", "sub": "Antiphona Paschalis",
+  "h1": "Regina Caeli em latim, com tradução",
+  "titulo": "Regina Caeli em latim: texto completo com tradução",
+  "descricao": "O Regina Caeli em latim, a antífona pascal de Nossa Senhora, numa página iluminada, com o versículo, a oração final e a tradução linha por linha.",
+  "verso": true,
+  "linhas": [
+   ["Regina caeli, laetare, alleluia.", "Rainha do céu, alegrai-vos, aleluia."],
+   ["Quia quem meruisti portare, alleluia.", "Porque aquele que merecestes trazer em vosso seio, aleluia,"],
+   ["Resurrexit, sicut dixit, alleluia.", "ressuscitou como disse, aleluia."],
+   ["Ora pro nobis Deum, alleluia.", "Rogai a Deus por nós, aleluia."],
+   null,
+   ["℣. Gaude et laetare, Virgo Maria, alleluia.", "℣. Exultai e alegrai-vos, ó Virgem Maria, aleluia."],
+   ["℟. Quia surrexit Dominus vere, alleluia.", "℟. Porque o Senhor ressuscitou verdadeiramente, aleluia."],
+   null,
+   ["Oremus. Deus, qui per resurrectionem Filii tui, Domini nostri Iesu Christi,", "Oremos. Ó Deus, que pela ressurreição do vosso Filho, nosso Senhor Jesus Cristo,"],
+   ["mundum laetificare dignatus es,", "vos dignastes alegrar o mundo,"],
+   ["praesta, quaesumus, ut per eius Genetricem Virginem Mariam", "concedei-nos, vos pedimos, que, por sua Mãe, a Virgem Maria,"],
+   ["perpetuae capiamus gaudia vitae.", "alcancemos as alegrias da vida eterna."],
+   ["Per eundem Christum Dominum nostrum.", "Pelo mesmo Cristo, nosso Senhor."]
+  ],
+  "amen": true,
+  "nota": [
+   "É a antífona de Nossa Senhora do tempo pascal, conhecida desde o século XII. Convida Maria a se alegrar com a Ressurreição do Filho.",
+   "Do Domingo de Páscoa até Pentecostes, toma o lugar do Angelus ao toque do sino e é cantada ao fim da Liturgia das Horas."
+  ]
+ },
+ "memorare": {
+  "pt": "lembrai", "la": "Memorare", "sub": "Ad Beatam Virginem Mariam",
+  "h1": "Lembrai-vos em latim (Memorare)",
+  "titulo": "Lembrai-vos em latim: Memorare com tradução",
+  "descricao": "A oração Lembrai-vos em latim (Memorare, o piissima Virgo Maria), numa página iluminada, com a tradução linha por linha e a sua história.",
+  "linhas": [
+   ["Memorare, o piissima Virgo Maria,", "Lembrai-vos, ó piíssima Virgem Maria,"],
+   ["non esse auditum a saeculo", "que nunca se ouviu dizer"],
+   ["quemquam ad tua currentem praesidia,", "que alguém que tenha recorrido à vossa proteção,"],
+   ["tua implorantem auxilia,", "implorado o vosso auxílio"],
+   ["tua petentem suffragia,", "e pedido a vossa intercessão"],
+   ["esse derelictum.", "tenha sido abandonado."],
+   null,
+   ["Ego tali animatus confidentia,", "Animado com essa confiança,"],
+   ["ad te, Virgo virginum, Mater, curro,", "a vós, ó Virgem das virgens, como a uma Mãe, recorro,"],
+   ["ad te venio,", "a vós venho,"],
+   ["coram te gemens peccator assisto.", "e diante de vós me apresento, pecador, gemendo."],
+   ["Noli, Mater Verbi, verba mea despicere,", "Não desprezeis, ó Mãe do Verbo, as minhas palavras,"],
+   ["sed audi propitia et exaudi.", "mas ouvi-as com bondade e atendei-me."]
+  ],
+  "amen": true,
+  "nota": [
+   "É atribuída tradicionalmente a São Bernardo de Claraval (século XII), pela devoção com que ele falava de Nossa Senhora. Foi muito difundida no século XVII pelo padre Claude Bernard, que a rezava com os presos e os doentes de Paris.",
+   "O latim brinca com as palavras: “Mater Verbi, verba mea”, a Mãe do Verbo (a Palavra) e as minhas palavras."
+  ]
+ },
+ "sub-tuum-praesidium": {
+  "pt": "protecao", "la": "Sub tuum praesidium", "sub": "Antiquissima ad Deiparam",
+  "h1": "À vossa proteção em latim (Sub tuum praesidium)",
+  "titulo": "À vossa proteção em latim: Sub tuum praesidium",
+  "descricao": "A oração À vossa proteção em latim (Sub tuum praesidium), a súplica mais antiga a Nossa Senhora, numa página iluminada, com a tradução.",
+  "linhas": [
+   ["Sub tuum praesidium confugimus,", "À vossa proteção recorremos,"],
+   ["sancta Dei Genetrix.", "santa Mãe de Deus."],
+   ["Nostras deprecationes ne despicias", "Não desprezeis as nossas súplicas"],
+   ["in necessitatibus,", "em nossas necessidades,"],
+   ["sed a periculis cunctis libera nos semper,", "mas livrai-nos sempre de todos os perigos,"],
+   ["Virgo gloriosa et benedicta.", "ó Virgem gloriosa e bendita."]
+  ],
+  "nota": [
+   "É a oração a Nossa Senhora mais antiga que se conhece: um papiro egípcio do século III traz o seu texto em grego. Já ali Maria é chamada “Mãe de Deus”, título que o Concílio de Éfeso proclamou em 431.",
+   "O texto latino é uma tradução do grego e é rezado ao fim do Ofício e de muitas devoções marianas."
+  ]
+ },
+ "anima-christi": {
+  "pt": "alma", "la": "Anima Christi", "sub": "Oratio post Communionem",
+  "h1": "Alma de Cristo em latim (Anima Christi)",
+  "titulo": "Alma de Cristo em latim: Anima Christi com tradução",
+  "descricao": "A oração Alma de Cristo em latim (Anima Christi, sanctifica me), numa página iluminada, com a tradução linha por linha e a sua história.",
+  "verso": true,
+  "linhas": [
+   ["Anima Christi, sanctifica me.", "Alma de Cristo, santificai-me."],
+   ["Corpus Christi, salva me.", "Corpo de Cristo, salvai-me."],
+   ["Sanguis Christi, inebria me.", "Sangue de Cristo, inebriai-me."],
+   ["Aqua lateris Christi, lava me.", "Água do lado de Cristo, lavai-me."],
+   ["Passio Christi, conforta me.", "Paixão de Cristo, confortai-me."],
+   ["O bone Iesu, exaudi me.", "Ó bom Jesus, ouvi-me."],
+   ["Intra tua vulnera absconde me.", "Dentro das vossas chagas, escondei-me."],
+   ["Ne permittas me separari a te.", "Não permitais que eu me separe de vós."],
+   ["Ab hoste maligno defende me.", "Do inimigo maligno, defendei-me."],
+   ["In hora mortis meae voca me,", "Na hora da minha morte, chamai-me,"],
+   ["et iube me venire ad te,", "e mandai-me ir para vós,"],
+   ["ut cum Sanctis tuis laudem te", "para que com os vossos santos vos louve"],
+   ["in saecula saeculorum.", "pelos séculos dos séculos."]
+  ],
+  "amen": true,
+  "nota": [
+   "A Anima Christi aparece no século XIV. Santo Inácio de Loyola a amava tanto que a colocou no início dos Exercícios Espirituais, e por isso muitos pensam, por engano, que ele a escreveu.",
+   "É uma oração de ação de graças muito rezada depois da Comunhão."
+  ]
+ },
+ "requiem-aeternam": {
+  "nome": "Descanso eterno (pelos falecidos)", "la": "Requiem aeternam", "sub": "Pro Defunctis",
+  "h1": "Requiem aeternam: oração pelos falecidos em latim",
+  "titulo": "Requiem aeternam: oração pelos mortos em latim",
+  "descricao": "A oração pelos falecidos em latim, “Requiem aeternam dona eis, Domine”, numa página iluminada, com a tradução e a origem bíblica.",
+  "linhas": [
+   ["Requiem aeternam dona eis, Domine,", "Dai-lhes, Senhor, o descanso eterno,"],
+   ["et lux perpetua luceat eis.", "e brilhe para eles a luz perpétua."],
+   ["Requiescant in pace.", "Descansem em paz."]
+  ],
+  "amen": true,
+  "nota": [
+   "As palavras vêm do Quarto Livro de Esdras (2,34-35) e formam a antífona de entrada da Missa pelos falecidos, que por isso ficou conhecida como “Missa de Requiem”. Para uma só pessoa, diz-se “dona ei” e “requiescat in pace”.",
+   "É rezada pelos mortos no fim do dia, nas visitas ao cemitério e no Dia de Finados, 2 de novembro."
+  ]
+ }
+}

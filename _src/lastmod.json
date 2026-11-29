@@ -24,8 +24,8 @@
   "date": "2026-11-27"
  },
  "/oracoes/": {
-  "hash": "3db91a58a81e9f1e",
-  "date": "2026-11-27"
+  "hash": "95a70290426155cc",
+  "date": "2026-11-29"
  },
  "/terco/": {
   "hash": "d5e870b6429d1453",
@@ -71,73 +71,141 @@
   "hash": "ddc4e51eab572cd5",
   "date": "2026-11-24"
  },
+ "/oracoes/latim/pater-noster/": {
+  "hash": "c8541f885180f056",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/ave-maria/": {
+  "hash": "6c8d8f3c895fac3e",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/gloria-patri/": {
+  "hash": "3f8a290468166f98",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/signum-crucis/": {
+  "hash": "e4cb9785f65d473c",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/credo/": {
+  "hash": "5fc811ca5aee9cda",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/salve-regina/": {
+  "hash": "8d0629e4bdaf261d",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/o-mi-iesu/": {
+  "hash": "9f5446bc685147bc",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/angele-dei/": {
+  "hash": "dcf9e3ce062b8f77",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/veni-sancte-spiritus/": {
+  "hash": "f33c7d15eb91dca4",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/sancte-michael/": {
+  "hash": "ca92f79201f45979",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/angelus/": {
+  "hash": "cd0e6300df9e9152",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/regina-caeli/": {
+  "hash": "f05c9557e9f7fb4b",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/memorare/": {
+  "hash": "ba42725454d22e79",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/sub-tuum-praesidium/": {
+  "hash": "18c8b7ea1e30de93",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/anima-christi/": {
+  "hash": "7a5dae9e5e6ff15d",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/requiem-aeternam/": {
+  "hash": "54fe7ae60ea2de93",
+  "date": "2026-11-29"
+ },
+ "/oracoes/latim/": {
+  "hash": "8db14c5ceaa85ae3",
+  "date": "2026-11-29"
+ },
  "/oracoes/sinal-da-cruz/": {
-  "hash": "a40f14c1fd3b86c2",
-  "date": "2026-11-27"
+  "hash": "0446515e088ba4cf",
+  "date": "2026-11-29"
  },
  "/oracoes/pai-nosso/": {
-  "hash": "861820a9a29fe8f7",
-  "date": "2026-11-27"
+  "hash": "76eb0c13542816e1",
+  "date": "2026-11-29"
  },
  "/oracoes/ave-maria/": {
-  "hash": "898ab6f48bc93f34",
-  "date": "2026-11-27"
+  "hash": "ba05024680dd804c",
+  "date": "2026-11-29"
  },
  "/oracoes/gloria-ao-pai/": {
-  "hash": "4ac89072344448f5",
-  "date": "2026-11-27"
+  "hash": "9dd0b064dafb7029",
+  "date": "2026-11-29"
  },
  "/oracoes/credo/": {
-  "hash": "c4f0316af6e2c822",
-  "date": "2026-11-27"
+  "hash": "038333830051203f",
+  "date": "2026-11-29"
  },
  "/oracoes/salve-rainha/": {
-  "hash": "1ba9a0f2636a7a1c",
-  "date": "2026-11-27"
+  "hash": "4a7bd6398e3e3ca1",
+  "date": "2026-11-29"
  },
  "/oracoes/o-meu-jesus/": {
-  "hash": "27363743f0d106dd",
-  "date": "2026-11-27"
+  "hash": "18f3cd3fd156adca",
+  "date": "2026-11-29"
  },
  "/oracoes/santo-anjo/": {
-  "hash": "3a7a40e20b88593c",
-  "date": "2026-11-27"
+  "hash": "470505406a66e973",
+  "date": "2026-11-29"
  },
  "/oracoes/ato-de-contricao/": {
   "hash": "744c4810e2c9cd65",
   "date": "2026-11-27"
  },
  "/oracoes/vinde-espirito-santo/": {
-  "hash": "f963025de314537b",
-  "date": "2026-11-27"
+  "hash": "e6a96742ecf4fc83",
+  "date": "2026-11-29"
  },
  "/oracoes/sao-miguel-arcanjo/": {
-  "hash": "e1a148604cf3dc19",
-  "date": "2026-11-27"
+  "hash": "39b8554a9e673c27",
+  "date": "2026-11-29"
  },
  "/oracoes/angelus/": {
-  "hash": "f126e09cfae9db1d",
-  "date": "2026-11-27"
+  "hash": "a5ba5075a05ad698",
+  "date": "2026-11-29"
  },
  "/oracoes/regina-caeli/": {
-  "hash": "7951c736eb448714",
-  "date": "2026-11-27"
+  "hash": "076f6125eb8c483a",
+  "date": "2026-11-29"
  },
  "/oracoes/lembrai-vos/": {
-  "hash": "dd03c3f10953787d",
-  "date": "2026-11-27"
+  "hash": "9dc2ff3e16f9c662",
+  "date": "2026-11-29"
  },
  "/oracoes/a-vossa-protecao/": {
-  "hash": "f37243ac7a1740be",
-  "date": "2026-11-27"
+  "hash": "b6812525c26cb5d7",
+  "date": "2026-11-29"
  },
  "/oracoes/consagracao-a-nossa-senhora/": {
   "hash": "02a83018554bb6cc",
   "date": "2026-11-27"
  },
  "/oracoes/alma-de-cristo/": {
-  "hash": "c63966e23623525b",
-  "date": "2026-11-27"
+  "hash": "df3c3e3d716da53e",
+  "date": "2026-11-29"
  },
  "/terco/misterios-gozosos/": {
   "hash": "72695988b1369e20",
