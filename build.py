@@ -921,6 +921,256 @@ for k in PRAYERS:
     pages[path] = (page_head(full_title(info["titulo"]), desc, path, ld) + "</head>\n<body>" + header_f
                    + "\n\n" + body + "\n\n" + script_noqr)
 
+# ---------------------------------------------------------------- Salmos e Ofício Divino
+# /salmos/: guia da Liturgia das Horas e de como rezar os 150 salmos; /salmos/<n>/: cada salmo em latim e português.
+# Latim: Vulgata Clementina (domínio público), em _src/salmos_latim.json ({"n": [[versículo, texto], ...]}).
+# Português: a Bíblia do site (Matos Soares, traduzida da Vulgata, então a numeração dos versículos é a mesma).
+# Os textos da Liturgia das Horas da CNBB (antífonas, hinos, tradução própria) têm direitos reservados e não são copiados.
+def short(t, n=150):
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+SAL = next(b for b in BOOKS if b["n"] == "Salmos")
+SAL_LA = json.loads((SRC / "salmos_latim.json").read_text(encoding="utf-8"))
+assert set(SAL_LA) == {str(n) for n in range(1, 151)}, "salmos_latim.json: precisa dos 150 salmos"
+SAL_CSS = (ROOT / "assets" / "salmos.css").read_text(encoding="utf-8")
+SAL_HEAD = f'<link rel="stylesheet" href="/assets/salmos.css?v={hashlib.sha256(SAL_CSS.encode()).hexdigest()[:10]}">\n'
+def salurl(n=None): return "/salmos/" + (f"{n}/" if n else "")
+def sal_nome(n): return cap_name(SAL, n)
+# primeiras palavras latinas pelas quais o salmo é conhecido (só os mais rezados e cantados)
+SAL_INCIPIT = {1: "Beatus vir", 4: "Cum invocarem", 22: "Dominus regit me", 41: "Quemadmodum desiderat", 42: "Judica me, Deus",
+               50: "Miserere", 62: "Deus, Deus meus", 66: "Deus misereatur", 90: "Qui habitat", 94: "Venite, exsultemus",
+               99: "Jubilate Deo", 109: "Dixit Dominus", 112: "Laudate, pueri", 113: "In exitu Israel", 116: "Laudate Dominum",
+               121: "Laetatus sum", 126: "Nisi Dominus", 129: "De profundis", 133: "Ecce nunc benedicite", 136: "Super flumina",
+               147: "Lauda, Jerusalem", 150: "Laudate Dominum in sanctis ejus"}
+SAL_GRUPOS = [
+    ("penitenciais", "Salmos penitenciais", [6, 31, 37, 50, 101, 129, 142],
+     "Os sete salmos de arrependimento, rezados desde a Idade Média para pedir perdão, sobretudo na Quaresma e às sextas-feiras."),
+    ("graduais", "Salmos graduais (cânticos das subidas)", list(range(119, 134)),
+     "Quinze salmos curtos que os peregrinos cantavam subindo a Jerusalém para as festas no Templo."),
+    ("hallel", "Hallel", list(range(112, 118)),
+     "Salmos de louvor cantados pelos judeus nas grandes festas e na ceia pascal; foram provavelmente o hino que Jesus e os Apóstolos cantaram depois da Última Ceia (Mt 26,30)."),
+    ("laudate", "Salmos de louvor final", [148, 149, 150],
+     "Os três últimos salmos, só de louvor, que por séculos encerraram a oração da manhã (as Laudes recebem deste louvor o seu nome)."),
+]
+# usos na Liturgia das Horas que se repetem toda semana (fáceis de encontrar; o resto segue o saltério de quatro semanas)
+SAL_USO = {
+    94: "Invitatório: abre a primeira oração do dia, todos os dias.",
+    99: "Pode substituir o Salmo 94 (95) no Invitatório.", 66: "Pode substituir o Salmo 94 (95) no Invitatório.",
+    23: "Pode substituir o Salmo 94 (95) no Invitatório.",
+    4: "Completas da noite de sábado.", 133: "Completas da noite de sábado.", 90: "Completas da noite de domingo.",
+    85: "Completas da segunda-feira.", 142: "Completas da terça-feira.", 129: "Completas da quarta-feira.",
+    30: "Completas da quarta-feira (versículos 2 a 6).", 15: "Completas da quinta-feira.", 87: "Completas da sexta-feira.",
+    109: "Vésperas de todos os domingos.", 50: "Laudes de todas as sextas-feiras.",
+    62: "Laudes do domingo da primeira semana do saltério.", 149: "Laudes do domingo da primeira semana do saltério.",
+}
+COMPLETAS = [("Domingo", [90]), ("Segunda-feira", [85]), ("Terça-feira", [142]), ("Quarta-feira", [30, 129]),
+             ("Quinta-feira", [15]), ("Sexta-feira", [87]), ("Sábado", [4, 133])]
+for _n in SAL_INCIPIT: assert SAL_LA[str(_n)], _n
+
+HEB = re.compile(r"⟨(\w+)⟩")  # letras hebraicas que abrem as estrofes do Salmo 118
+def sal_versos(n):
+    """[(versículo, latim, português)], na ordem; versículo que falta num dos lados fica vazio."""
+    la, pt, order = {}, {}, []
+    for v, t in SAL_LA[str(n)]:
+        if v not in la: order.append(v)
+        la[v] = (la.get(v, "") + " " + t).strip()
+    caps = SAL["caps"][n - 1]
+    d = caps[0][0] - 1  # Salmos 115 e 147: a tradução numera como o hebraico (116,10 e 147,12); aqui começam em 1
+    for v, t in caps:
+        v -= d
+        t = t.replace(" (ver nota)", "").strip()
+        if v not in pt and v not in la: order.append(v)
+        pt[v] = (pt.get(v, "") + " " + t).strip()
+    return [(v, la.get(v, ""), pt.get(v, "")) for v in sorted(order)]
+_falta = [(n, v) for n in range(1, 151) for v, a, b in sal_versos(n) if not (a and b)]
+assert len(_falta) <= 10, f"versículos sem par latim/português: {_falta[:20]}"
+
+# plano para rezar os 150 salmos em 30 dias: blocos seguidos com número parecido de versículos
+# (o Salmo 118, com 176 versículos, é dividido ao meio, nas estrofes da letra Caph)
+_un = []
+for n in range(1, 151):
+    nv = len(sal_versos(n))
+    if n == 118: _un += [(118, "1–88", 88), (118, "89–176", nv - 88)]
+    else: _un.append((n, "", nv))
+def _plano(units, k):
+    pre = [0]
+    for u in units: pre.append(pre[-1] + u[2])
+    alvo, N = pre[-1] / k, len(units)
+    INF = float("inf")
+    best = [[INF] * (N + 1) for _ in range(k + 1)]; prev = [[0] * (N + 1) for _ in range(k + 1)]
+    best[0][0] = 0
+    for d in range(1, k + 1):
+        for j in range(d, N + 1):
+            for i in range(d - 1, j):
+                c = best[d - 1][i] + (pre[j] - pre[i] - alvo) ** 2
+                if c < best[d][j]: best[d][j], prev[d][j] = c, i
+    cuts, j = [], N
+    for d in range(k, 0, -1):
+        i = prev[d][j]; cuts.append((i, j)); j = i
+    return [units[i:j] for i, j in reversed(cuts)]
+PLANO = _plano(_un, 30)
+DIA_DE = {}
+for _d, _us in enumerate(PLANO, 1):
+    for _u in _us: DIA_DE.setdefault(_u[0], _d)
+def sal_ref(u):
+    n, parte, _ = u
+    return f'<a href="{salurl(n)}">{n}</a>' + (f" ({parte})" if parte else "")
+def plano_txt(us):
+    return ", ".join(sal_ref(u) for u in us)
+
+GLORIA_LA = LAT["gloria-patri"]["linhas"]
+SAL_CRUMB = '<nav class="crumb" aria-label="Caminho"><a href="/">Início</a> › '
+sal_grid = ('<div class="chapters sal-grid">' + "".join(f'<a href="{salurl(n)}" title="{esc(sal_nome(n))}">{n}</a>' for n in range(1, 151))
+            + "</div>")
+def sal_grid_cur(n):
+    return sal_grid.replace(f'<a href="{salurl(n)}"', f'<a href="{salurl(n)}" aria-current="page"', 1)
+def sal_list(ns):
+    return ", ".join(f'<a href="{salurl(n)}">{n}' + (f" ({salmo_hebraico(n)})" if salmo_hebraico(n) != str(n) else "") + "</a>" for n in ns)
+
+for n in range(1, 151):
+    path, nome, vs = salurl(n), sal_nome(n), sal_versos(n)
+    inc = SAL_INCIPIT.get(n)
+    h1 = f"{nome}: {inc}, em latim e português" if inc else f"{nome} em latim e português"
+    titulo = f"{nome} {inc} em latim e português" if inc else f"{nome} em latim e português, lado a lado"
+    if len(titulo) > 60: titulo = f"{nome} {inc}: latim e português"
+    assert len(titulo) <= 60, titulo
+    rows = "".join(f'<tr id="v{v}"><td class="n"><a href="#v{v}">{v}</a></td><td class="la" lang="la">{HEB.sub(r'<b class="heb">\1</b>', esc(a))}</td><td class="pt">{esc(b)}</td></tr>'
+                   for v, a, b in vs)
+    rows += ('<tr class="dox"><td class="n" aria-label="Doxologia">✠</td><td class="la" lang="la">'
+             + " ".join(esc(a) for a, _ in GLORIA_LA) + ' Amen.</td><td class="pt">'
+             + " ".join(esc(b) for _, b in GLORIA_LA) + " Amém.</td></tr>")
+    tab = ('<table class="sal"><thead><tr><th scope="col"><span class="acc-sr">Versículo</span></th><th scope="col">Latim</th>'
+           f'<th scope="col">Português</th></tr></thead><tbody>{rows}</tbody></table>')
+    fatos = []
+    if n in SAL_USO: fatos.append(f"<b>Na Liturgia das Horas:</b> {esc(SAL_USO[n])}")
+    for gid, gnome, gns, _ in SAL_GRUPOS:
+        if n in gns: fatos.append(f'<b>Grupo:</b> <a href="{salurl()}#{gid}">{esc(gnome)}</a>')
+    d = DIA_DE[n]
+    fatos.append(f'<b>Plano mensal:</b> <a href="{salurl()}#plano-mensal">dia {d}</a>, com os salmos {plano_txt(PLANO[d - 1])}')
+    def lnk(m, cls, lab):
+        if not 1 <= m <= 150: return ""
+        return f'<a class="{cls}" href="{salurl(m)}" rel="{cls}"><small>{lab}</small>{esc(sal_nome(m))}</a>'
+    heb = salmo_hebraico(n)
+    num_nota = (f" Nas Bíblias que seguem a numeração hebraica, é o Salmo {heb}." if heb != str(n) else "")
+    body = (f'<section class="view on" data-view="salmo">\n'
+            f'{SAL_CRUMB}<a href="{salurl()}">Salmos</a> › {esc(nome)}</nav>\n'
+            f'<div class="stack"><h1>{esc(h1)}</h1><p class="r">Latim da Vulgata Clementina; português do Pe. Matos Soares, '
+            f'traduzido da Vulgata, versículo por versículo (em alguns salmos a divisão dos versículos varia um pouco).{num_nota}</p>'
+            f'<ul class="sal-fatos">' + "".join(f"<li>{f}</li>" for f in fatos) + "</ul></div>\n"
+            f'<div class="stack sal-texto">{tab}<p class="r">Na oração, o salmo termina com o '
+            f'<a href="{laturl("gloria-patri")}">Glória ao Pai</a>, rezado de pé ou com uma inclinação da cabeça.</p></div>\n'
+            f'<nav class="pager" aria-label="Salmos">{lnk(n - 1, "prev", "Anterior")}{lnk(n + 1, "next", "Próximo")}</nav>\n'
+            f'<div class="stack"><h2 id="como-rezar">Como rezar este salmo</h2>'
+            f'<p>Leia devagar, em voz baixa, e deixe uma frase ficar com você. Os salmos são a oração que o próprio Jesus rezou: '
+            f'a Igreja os reza com Ele, como voz de Cristo e da Igreja. Se rezar com outra pessoa, alternem as estrofes. '
+            f'O <a href="{salurl()}">guia dos Salmos</a> explica as horas do Ofício Divino e um plano para rezar o saltério inteiro.</p>'
+            f'<p><a href="{burl(SAL, n)}">Ler o {esc(nome)} na Bíblia</a></p></div>\n'
+            f'<div class="stack"><h2 id="todos">Os 150 salmos</h2>{sal_grid_cur(n)}</div>\n</section>')
+    first_pt = next((b for _, _, b in vs if len(b) > 40), vs[0][2])
+    desc = short(f"{nome} em latim e português, lado a lado: Vulgata e Matos Soares. “{first_pt}", 152)
+    if not desc.endswith("…"): desc += "”"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "name": h1, "url": BASE + path, "description": desc, "inLanguage": "pt-BR", "isPartOf": {"@id": BASE + "/#site"}},
+        crumbs_ld([("Início", "/"), ("Salmos", salurl()), (nome, path)])]}
+    pages[path] = (page_head(full_title(titulo), desc, path, ld, SAL_HEAD) + "</head>\n<body>" + header_f
+                   + "\n\n" + body + "\n\n" + script_noqr)
+
+SAL_IDX_T = "Salmos e Ofício Divino: como rezar os 150 salmos"
+SAL_IDX_D = ("Os 150 salmos em latim e português, lado a lado, como rezar a Liturgia das Horas (Laudes, Vésperas, Completas) "
+             "e um plano para rezar o saltério em um mês.")
+assert len(SAL_IDX_T) <= 60 and len(SAL_IDX_D) <= 160, (len(SAL_IDX_T), len(SAL_IDX_D))
+HORAS = [("Ofício das Leituras", "a qualquer hora do dia", "Três salmos ou partes de salmos e duas leituras longas: uma da Bíblia e outra dos Padres da Igreja ou dos santos."),
+         ("Laudes", "de manhã", "Um salmo, um cântico do Antigo Testamento e um salmo de louvor; depois, o Cântico de Zacarias (Benedictus, Lc 1,68-79)."),
+         ("Hora Média", "Terça (9h), Sexta (12h) ou Noa (15h)", "Três salmos ou partes de salmos e uma leitura breve. Quem reza só uma das três escolhe a mais próxima da hora do dia."),
+         ("Vésperas", "no fim da tarde", "Dois salmos e um cântico do Novo Testamento; depois, o Cântico de Maria (Magnificat, Lc 1,46-55)."),
+         ("Completas", "antes de dormir", "Exame de consciência, um ou dois salmos, o Cântico de Simeão (Nunc dimittis, Lc 2,29-32) e uma antífona de Nossa Senhora, como a Salve Rainha.")]
+PASSOS = [("Abertura", "Na primeira oração do dia, “Abri, Senhor, os meus lábios” e o Invitatório (Salmo 94 (95)); nas outras horas, “Vinde, ó Deus, em meu auxílio”, com o Glória ao Pai."),
+          ("Hino", "Um hino próprio da hora ou do tempo litúrgico."),
+          ("Salmodia", "Os salmos e cânticos do dia, cada um com a sua antífona antes e depois, e o Glória ao Pai no fim de cada salmo."),
+          ("Leitura", "Uma leitura breve da Bíblia (ou as leituras longas, no Ofício das Leituras), seguida de um breve responsório."),
+          ("Cântico do Evangelho", "Benedictus nas Laudes, Magnificat nas Vésperas, Nunc dimittis nas Completas."),
+          ("Preces e Pai Nosso", "Nas Laudes e nas Vésperas, preces pela Igreja e pelo mundo, e o Pai Nosso."),
+          ("Oração e conclusão", "A oração do dia e a bênção ou a despedida.")]
+plano_rows = "".join(f'<tr><td>Dia {d}</td><td>{plano_txt(us)}</td><td>{sum(u[2] for u in us)}</td></tr>' for d, us in enumerate(PLANO, 1))
+grupos_html = "".join(f'<h3 id="{gid}">{esc(gn)}</h3><p>{linkify(esc(gd))}</p><p class="sal-ns">{sal_list(gns)}</p>'
+                      for gid, gn, gns, gd in SAL_GRUPOS)
+idx = (f'<section class="view on" data-view="salmos">\n'
+       f'{SAL_CRUMB}Salmos</nav>\n'
+       '<div class="stack"><h1>Os Salmos e o Ofício Divino</h1>'
+       '<p class="lede">Os 150 salmos em latim e português, lado a lado, e um guia para rezá-los como a Igreja reza: '
+       'nas horas do dia, na Liturgia das Horas, ou do primeiro ao último em um mês.</p></div>\n'
+       f'<div class="stack"><h2 id="salmos">Os 150 salmos em latim e português</h2>'
+       f'<p>Cada salmo tem uma página com o latim da Vulgata ao lado da tradução portuguesa, versículo por versículo. '
+       f'A numeração é a da Vulgata, a mesma da Bíblia do site; entre parênteses, quando muda, a numeração hebraica, '
+       f'usada em muitas Bíblias atuais (veja <a href="#numeracao">por que a numeração muda</a>).</p>{sal_grid}</div>\n'
+       '<div class="stack"><h2 id="oficio-divino">O que é o Ofício Divino</h2>'
+       '<p>O Ofício Divino, ou Liturgia das Horas, é a oração pública da Igreja que santifica as horas do dia. '
+       'Desde o início os cristãos rezavam em horas marcadas (At 3,1; At 10,9), e a Igreja fez dos salmos o centro dessa oração, '
+       'porque são a oração que o próprio Cristo rezou. Quando a Igreja reza o Ofício, é “a voz da Esposa que fala com o Esposo” '
+       '(Sacrosanctum Concilium, 84).</p>'
+       '<p>Os padres, os diáconos e os religiosos se comprometem a rezá-lo todos os dias. Os leigos são convidados a rezá-lo também, '
+       'sobretudo as Laudes e as Vésperas, sozinhos, em família ou na paróquia (Sacrosanctum Concilium, 100). '
+       'Não é preciso rezar todas as horas para começar: muitos começam só pelas Completas, antes de dormir.</p></div>\n'
+       '<div class="stack"><h2 id="horas">As horas do dia</h2>'
+       '<p>As Laudes, de manhã, e as Vésperas, à tarde, são as horas principais, “os dois polos” do Ofício de cada dia '
+       '(Sacrosanctum Concilium, 89).</p><table class="sal-horas"><thead><tr><th scope="col">Hora</th><th scope="col">Quando</th>'
+       '<th scope="col">O que se reza</th></tr></thead><tbody>'
+       + "".join(f"<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{linkify(esc(c))}</td></tr>" for a, b, c in HORAS)
+       + '</tbody></table></div>\n'
+       '<div class="stack"><h2 id="como-e-uma-hora">Como é rezada cada hora</h2><ol class="sal-passos">'
+       + "".join(f"<li><b>{esc(a)}.</b> {esc(b)}</li>" for a, b in PASSOS)
+       + '</ol><p>Os salmos de cada dia estão distribuídos em <b>quatro semanas</b> (o saltério de quatro semanas), que recomeçam '
+       'ao longo do ano. As antífonas, os hinos, as leituras e as preces estão no livro da Liturgia das Horas, publicado no Brasil '
+       'com a tradução aprovada pela CNBB, que reserva os direitos do texto; por isso o Catholicam não reproduz o Ofício completo de cada dia. '
+       'Para rezá-lo como a Igreja reza, use o livro ou um aplicativo autorizado. Três salmos, de tom de '
+       f'imprecação, ficaram fora do saltério de quatro semanas: os Salmos {sal_list([57, 82, 108])}.</p></div>\n'
+       '<div class="stack"><h2 id="completas">Para começar: as Completas</h2>'
+       '<p>As Completas têm um ciclo de uma só semana, sempre com os mesmos salmos, e são curtas: em quinze minutos se reza a hora inteira. '
+       'Comece com um breve exame de consciência e um ato de contrição, reze o salmo do dia, o Cântico de Simeão e termine com a '
+       '<a href="/oracoes/salve-rainha/">Salve Rainha</a> (no Tempo Pascal, a <a href="/oracoes/regina-caeli/">Regina Caeli</a>).</p>'
+       '<table class="sal-horas"><thead><tr><th scope="col">Dia</th><th scope="col">Salmos das Completas</th></tr></thead><tbody>'
+       + "".join(f"<tr><td>{d}</td><td>{sal_list(ns)}" + (" (versículos 2 a 6 do primeiro)" if 30 in ns else "") + "</td></tr>"
+                 for d, ns in COMPLETAS)
+       + '</tbody></table></div>\n'
+       '<div class="stack"><h2 id="plano-mensal">Os 150 salmos em um mês</h2>'
+       '<p>Para rezar o saltério inteiro, do primeiro ao último salmo, este plano divide os 150 salmos em 30 dias, '
+       f'com quantidade parecida de versículos por dia (cerca de {round(sum(u[2] for u in _un) / 30)}, uns quinze minutos de leitura). O Salmo 118 (119), o mais longo, '
+       'fica dividido em dois dias. Nos meses de 31 dias, use o último dia para rezar de novo o salmo que mais tocou você.</p>'
+       '<table class="sal-plano"><thead><tr><th scope="col">Dia</th><th scope="col">Salmos</th><th scope="col">Versículos</th></tr></thead>'
+       f'<tbody>{plano_rows}</tbody></table>'
+       '<p>Outra forma antiga é rezar os 150 salmos em uma semana, como pede a Regra de São Bento para os monges (capítulo 18). '
+       'E há quem os reze ao longo do dia, um ou dois de cada vez, como oração breve entre as tarefas.</p></div>\n'
+       '<div class="stack"><h2 id="como-rezar">Como rezar um salmo</h2>'
+       '<p>Reze devagar, de preferência em voz baixa, e não tenha pressa de terminar: quando uma frase tocar o coração, pare nela. '
+       'Santo Agostinho ensinava que nos salmos é Cristo quem reza, às vezes como Cabeça, às vezes em nome do seu Corpo, que somos nós; '
+       'por isso até as queixas e os pedidos de socorro são oração da Igreja inteira, por quem sofre.</p>'
+       '<p>Na oração em comum, as estrofes se alternam entre dois lados, e todos rezam juntos o Glória ao Pai no fim. '
+       'Rezando sozinho, pode-se ler o latim e o português: o latim é a forma em que a Igreja do Ocidente rezou e cantou os salmos '
+       f'por mais de mil anos (veja <a href="{laturl()}#pronuncia">como pronunciar o latim da Igreja</a>).</p></div>\n'
+       f'<div class="stack"><h2 id="grupos">Grupos de salmos</h2>{grupos_html}</div>\n'
+       '<div class="stack"><h2 id="numeracao">Por que a numeração dos salmos muda</h2>'
+       '<p>A tradução grega dos Setenta e a Vulgata latina juntam e dividem alguns salmos de outro modo que o texto hebraico. '
+       'Por isso, do Salmo 10 ao 147, o número da Vulgata em geral é um a menos que o hebraico: o Miserere é o Salmo 50 na Vulgata '
+       'e 51 na numeração hebraica. A liturgia em português usa a numeração da Vulgata com a hebraica entre parênteses, como aqui.</p>'
+       '<table class="sal-horas"><thead><tr><th scope="col">Vulgata</th><th scope="col">Hebraico</th></tr></thead><tbody>'
+       '<tr><td>1 a 8</td><td>1 a 8</td></tr><tr><td>9</td><td>9 e 10</td></tr><tr><td>10 a 112</td><td>11 a 113</td></tr>'
+       '<tr><td>113</td><td>114 e 115</td></tr><tr><td>114 e 115</td><td>116</td></tr><tr><td>116 a 145</td><td>117 a 146</td></tr>'
+       '<tr><td>146 e 147</td><td>147</td></tr><tr><td>148 a 150</td><td>148 a 150</td></tr></tbody></table></div>\n'
+       '<div class="stack"><h2 id="textos">Sobre os textos</h2>'
+       '<p>O latim é o da Vulgata Clementina (edição de Migne, 1880, em domínio público), o saltério galicano de São Jerônimo, que a Igreja rezou no Breviário e cantou no '
+       'canto gregoriano por séculos. O português é a tradução do Pe. Matos Soares, feita a partir da Vulgata, a mesma da '
+       '<a href="/biblia/">Bíblia do site</a>. A Liturgia das Horas atual usa outra tradução, aprovada pela CNBB, e o latim da Nova Vulgata, '
+       'por isso algumas palavras podem ser diferentes das do seu livro.</p></div>\n'
+       '<p><a href="/oracoes/">Orações católicas</a> · <a href="/liturgia/">Liturgia diária</a> · <a href="/biblia/salmos/">Salmos na Bíblia</a></p>\n</section>')
+idx = add_toc(idx)
+pages[salurl()] = (page_head(full_title(SAL_IDX_T), SAL_IDX_D, salurl(), {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "name": "Os Salmos e o Ofício Divino", "url": BASE + salurl(), "description": SAL_IDX_D, "inLanguage": "pt-BR",
+     "isPartOf": {"@id": BASE + "/#site"}},
+    crumbs_ld([("Início", "/"), ("Salmos", salurl())]),
+    {"@type": "ItemList", "name": "Os 150 salmos em latim e português", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": sal_nome(n), "url": BASE + salurl(n)} for n in range(1, 151)]}]}, SAL_HEAD)
+    + "</head>\n<body>" + header_f + "\n\n" + idx + "\n\n" + script_noqr)
+
 # ---------------------------------------------------------------- mistérios do terço
 DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"]
 ORD = ["1º", "2º", "3º", "4º", "5º"]
@@ -967,9 +1217,6 @@ for k in SET_ORDER:
                    + "\n\n" + body + "\n\n" + script_noqr)
 
 # ---------------------------------------------------------------- Bíblia: uma página por livro e por capítulo
-def short(t, n=150):
-    t = re.sub(r"\s+", " ", t).strip()
-    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 flatcaps = [(bi, c) for bi, b in enumerate(BOOKS) for c in range(1, len(b["caps"]) + 1)]
 for bi, b in enumerate(BOOKS):
     nch = len(b["caps"])
@@ -984,7 +1231,9 @@ for bi, b in enumerate(BOOKS):
     body = (f'<section class="view on" data-view="biblia-livro">\n'
             f'<nav class="crumb" aria-label="Caminho"><a href="/">Início</a> › <a href="/biblia/">Bíblia</a> › {esc(b["n"])}</nav>\n'
             f'<div class="stack"><h1>{esc(b["n"])}</h1><p class="lede">{esc(b["g"])} · {nch} {caps_txt}</p>'
-            f'<p>{esc(intro)}</p><p><a class="btn" href="{burl(b, 1)}">Começar a ler: {esc(cap_name(b, 1))}</a></p></div>\n'
+            f'<p>{esc(intro)}</p><p><a class="btn" href="{burl(b, 1)}">Começar a ler: {esc(cap_name(b, 1))}</a></p>'
+            + (f'<p><a href="{salurl()}">Os salmos em latim e português e como rezá-los no Ofício Divino</a></p>' if b["n"] == "Salmos" else "")
+            + '</div>\n'
             f'<div class="stack"><h2 id="capitulos">Capítulos</h2>{grid}</div>\n'
             f'<div class="stack"><h2 id="inicio-do-livro">Como começa</h2><div class="passage">{inicio}</div>'
             f'<p class="r">{BIBLIA_TRAD[0].upper() + BIBLIA_TRAD[1:]}. <a href="{burl(b, 1)}">Continuar a leitura</a></p></div>\n'
@@ -1016,6 +1265,8 @@ for i, (bi, c) in enumerate(flatcaps):
     info = f"{esc(b['n'])} · capítulo {c} de {nch} · {BIBLIA_TRAD}"
     if b["n"] == "Salmos" and "(" in nome:
         info += " · numeração da Vulgata; entre parênteses, a numeração hebraica"
+    if b["n"] == "Salmos":
+        info += f' · <a href="{salurl(c)}">em latim e português, lado a lado</a>'
     desc = short(f"{nome} na Bíblia católica, tradução do Pe. Matos Soares: “{b['caps'][c-1][0][1]}", 152)
     if not desc.endswith("…"): desc += "”"
     body = (f'<section class="view on" data-view="biblia-capitulo">\n'
