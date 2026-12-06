@@ -203,6 +203,15 @@ h2[id],h3[id]{scroll-margin-top:5rem}
 .cnbb-frame{display:block;width:100%;height:min(85vh,1100px);border:1px solid var(--line);background:#fff;margin-top:.5rem}
 .cnbb-box{display:flex;flex-direction:column;gap:.75rem}
 .cnbb-box label{cursor:pointer;font-family:var(--ui);font-size:.92rem;color:var(--muted)}
+.lit-today h2{margin:.2rem 0 0}
+.lit-tags{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:0;font-family:var(--ui);font-size:.88rem;color:var(--muted)}
+.lit-tags>span{border:1px solid var(--line);border-radius:999px;padding:.15rem .65rem}
+.lit-tags b{font-weight:600;color:var(--ink,inherit)}
+.lit-refs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem .8rem}
+.lit-refs[hidden]{display:none}
+.lit-refs li{display:flex;flex-direction:column;gap:.05rem;border-left:3px solid var(--edge);padding:.15rem 0 .15rem .7rem}
+.lit-refs .k{font-family:var(--ui);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lit-refs a,.lit-refs .v{font-size:1.08rem;font-weight:500}
 .sform{display:flex;flex-direction:column;gap:1rem;max-width:40rem}
 .sform[hidden]{display:none}
 .sform .field{display:flex;flex-direction:column;gap:.35rem}

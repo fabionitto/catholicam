@@ -120,7 +120,29 @@ var EVG={A:"Mateus",B:"Marcos",C:"Lucas"};
       [(y-1)+"–"+y,("0"+a.getDate()).slice(-2)+"/"+("0"+(a.getMonth()+1)).slice(-2)+"/"+a.getFullYear(),"Ano "+c[0]+" ("+EVG[c[0]]+")",c[1]==="I"?"Ano I (ímpar)":"Ano II (par)"]
       .forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
       if(y===y0)tr.className="next";tb.appendChild(tr)}}
-  /* Página oficial da CNBB: só é carregada quando a pessoa pede */
+  /* Celebração, cor e citações das leituras do dia (geradas pelo build.py em /assets/leituras/, sem o texto do Lecionário) */
+  var refs=document.getElementById("l-refs");
+  if(refs&&window.fetch){
+    var mm=now.getMonth()+1;
+    fetch("/assets/leituras/"+now.getFullYear()+"-"+(mm<10?"0":"")+mm+".json").then(function(r){return r.ok?r.json():null}).then(function(j){
+      var e=j&&j[now.getDate()];if(!e||!e.l||!e.l.length)return;
+      if(e.n)day.textContent=e.n;
+      var cor=(e.c||"").toLowerCase();
+      if(/^(verde|roxo|branco|vermelho|rosa|preto)$/.test(cor)){$("l-color").textContent=e.c;document.documentElement.setAttribute("data-season",cor)}
+      refs.textContent="";
+      e.l.forEach(function(it){
+        var li=document.createElement("li"),k=document.createElement("span");k.className="k";k.textContent=it[0];li.appendChild(k);
+        var v=document.createElement("span");v.className="v";
+        it[1].forEach(function(r,i){
+          if(i)v.appendChild(document.createTextNode(" ou "));
+          if(r[1]){var a=document.createElement("a");a.href=r[1];a.textContent=r[0];v.appendChild(a)}else v.appendChild(document.createTextNode(r[0]));
+        });
+        li.appendChild(v);refs.appendChild(li);
+      });
+      refs.hidden=false;
+    })["catch"](function(){});
+  }
+  /* Página oficial da CNBB: só é carregada quando a pessoa pede; depois do primeiro pedido, abre sozinha neste aparelho */
   var box=document.getElementById("cnbb-box"),btn=document.getElementById("cnbb-load"),auto=document.getElementById("cnbb-auto"),KEY="cath-cnbb";
   if(!box||!btn)return;
   function load(){
@@ -135,7 +157,7 @@ var EVG={A:"Mateus",B:"Marcos",C:"Lucas"};
   }
   try{auto.checked=localStorage.getItem(KEY)==="1"}catch(e){}
   auto.addEventListener("change",function(){try{if(auto.checked)localStorage.setItem(KEY,"1");else localStorage.removeItem(KEY)}catch(e){}if(auto.checked)load()});
-  btn.addEventListener("click",load);
+  btn.addEventListener("click",function(){auto.checked=true;try{localStorage.setItem(KEY,"1")}catch(e){}load()});
   if(auto.checked)load();
 })();
 

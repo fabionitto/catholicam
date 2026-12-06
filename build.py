@@ -13,7 +13,8 @@ Precisa de Python 3 e Node.js (o Node lê as listas de orações, frases e mist�
 Textos extras das orações (título do Google, descrição, outros nomes, versões, história, latim,
 orações rezadas junto ("junto") e perguntas frequentes ("faq", também em FAQPage no JSON-LD)): _src/oracoes_info.json.
 Liturgia diária (/liturgia/): o texto das leituras não é copiado (direitos da CNBB); a página mostra o
-site oficial da CNBB num iframe que só carrega quando o visitante pede.
+site oficial da CNBB num iframe que só carrega quando o visitante pede (e depois abre sozinho no aparelho).
+A página mostra logo no topo a celebração, a cor e as citações das leituras (/assets/leituras/AAAA-MM.json).
 Frase do dia (página inicial): versículo do Evangelho da Missa, dito por Jesus ou por Maria, escolhido no build
 (veja "Frase do dia a partir do Evangelho da Missa" abaixo; o build busca os dias novos na internet).
 Texto da Bíblia: _src/biblia.json (baixado de BIBLIA_FONTE na primeira vez, se não existir).
@@ -534,32 +535,76 @@ def _busca(dia):
     req = urllib.request.Request(url_api, headers={"User-Agent": "Catholicam-build/1.0"})
     for tentativa in range(3):
         try:
-            j = json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8"))
-            return [(e["referencia"], e["texto"]) for e in (j.get("leituras") or {}).get("evangelho") or []]
+            return json.loads(urllib.request.urlopen(req, timeout=25).read().decode("utf-8"))
         except Exception:
             if tentativa == 2: raise
+
+def _evangelho(j):
+    return [(e["referencia"], e["texto"]) for e in (j.get("leituras") or {}).get("evangelho") or []]
+
+# Leituras do dia na página /liturgia/: só as citações (Is 40,1-5.9-11...), a celebração e a cor, nunca o texto
+# do Lecionário. Ficam em _src/leituras_dia.json e vão para /assets/leituras/AAAA-MM.json, com links para a Bíblia do site.
+leit_file = SRC / "leituras_dia.json"
+LEIT_ROTULOS = (("primeiraLeitura", "1ª leitura"), ("salmo", "Salmo"), ("segundaLeitura", "2ª leitura"), ("evangelho", "Evangelho"))
+def leituras_do_dia(j):
+    ls = j.get("leituras") or {}
+    out = []
+    for k, rot in LEIT_ROTULOS:
+        refs = [re.sub(r"\s+", " ", e["referencia"]).strip() for e in ls.get(k) or [] if (e.get("referencia") or "").strip()]
+        if refs: out.append([rot, list(dict.fromkeys(refs))])
+    return {"n": re.sub(r"\s+", " ", j.get("liturgia") or "").strip(), "c": (j.get("cor") or "").strip(), "l": out}
 
 FRASE_VERSAO = 3  # mude ao alterar escolhe_frase(): o build busca tudo de novo
 FRASE_CACHE = json.loads(frase_file.read_text(encoding="utf-8")) if frase_file.exists() else {}
 if FRASE_CACHE.pop("versao", None) != FRASE_VERSAO: FRASE_CACHE = {}
+LEIT_VERSAO = 1  # mude ao alterar leituras_do_dia()
+LEIT_CACHE = json.loads(leit_file.read_text(encoding="utf-8")) if leit_file.exists() else {}
+if LEIT_CACHE.pop("versao", None) != LEIT_VERSAO: LEIT_CACHE = {}
 _hoje = datetime.date.today()
 _dias = [_hoje + datetime.timedelta(i) for i in range(-3, FRASE_DIAS)]
-_falta = [d for d in _dias if d.isoformat() not in FRASE_CACHE]
+_falta = [d for d in _dias if d.isoformat() not in FRASE_CACHE or d.isoformat() not in LEIT_CACHE]
 if _falta and not __import__("os").environ.get("CATHOLICAM_SEM_LITURGIA"):
     from concurrent.futures import ThreadPoolExecutor
     def _um(d):
-        try: return d, escolhe_frase(_busca(d)), True
-        except Exception: return d, None, False
+        try:
+            j = _busca(d)
+            return d, escolhe_frase(_evangelho(j)), leituras_do_dia(j), True
+        except Exception: return d, None, None, False
     with ThreadPoolExecutor(6) as ex:
         res = list(ex.map(_um, _falta))
     falhas = 0
-    for d, fr, ok in res:
-        if ok: FRASE_CACHE[d.isoformat()] = fr
+    for d, fr, le, ok in res:
+        if ok:
+            FRASE_CACHE.setdefault(d.isoformat(), fr)
+            if le["l"]: LEIT_CACHE[d.isoformat()] = le
         else: falhas += 1
-    print(f"Frase do dia: {len(_falta) - falhas} dias buscados na liturgia" + (f", {falhas} falharam (tenta de novo no próximo build)" if falhas else ""))
+    print(f"Liturgia: {len(_falta) - falhas} dias buscados" + (f", {falhas} falharam (tenta de novo no próximo build)" if falhas else ""))
 _corte = (_hoje - datetime.timedelta(40)).isoformat()
 FRASE_CACHE = {k: FRASE_CACHE[k] for k in sorted(FRASE_CACHE) if k >= _corte}
 frase_file.write_text(json.dumps({"versao": FRASE_VERSAO, **FRASE_CACHE}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+LEIT_CACHE = {k: LEIT_CACHE[k] for k in sorted(LEIT_CACHE) if k >= _corte}
+leit_file.write_text(json.dumps({"versao": LEIT_VERSAO, **LEIT_CACHE}, ensure_ascii=False, separators=(",", ":"))
+                     .replace(',"20', ',\n"20') + "\n", encoding="utf-8")
+
+def leit_link(ref):
+    """Endereço da passagem na Bíblia do site (Salmos: /salmos/N/, numeração da Vulgata como a da CNBB)."""
+    m = re.match(r"Sl\s*(\d+)", ref)
+    if m: return f"/salmos/{int(m.group(1))}/" if 1 <= int(m.group(1)) <= 150 else None
+    m = REF_RE.match(ref)
+    if not m: return None
+    b, c, v = ABBR[m.group(1)], int(m.group(2)), int(m.group(3))
+    return burl(b, c) + f"#v{v}" if 1 <= c <= len(b["caps"]) else None
+def leit_ref(r):
+    """Uniformiza a citação: "2 Cor 1, 18-22" -> "2Cor 1,18-22"; cânticos ("Sl Lc 1", "Cânt.: Lc 1,46...") viram a citação do livro; tira o refrão."""
+    r = re.sub(r"\s*\(R\..*$", "", r)
+    r = re.sub(r"^(?:Cânt\.?:?|Sl(?=\s+[A-Z][a-z]))\s*", "", r)
+    r = re.sub(r"^([123])\s+(?=[A-Z])", r"\1", r)
+    r = re.sub(r"^(\dCo)(?=\s)", r"\1r", r)
+    return re.sub(r"\s*([,.;])\s*", r"\1", r).strip()
+LEIT_MES = {}
+for k, le in LEIT_CACHE.items():
+    LEIT_MES.setdefault(k[:7], {})[str(int(k[8:]))] = {
+        "n": le["n"], "c": le["c"], "l": [[rot, [[r, leit_link(r)] for r in dict.fromkeys(map(leit_ref, refs))]] for rot, refs in le["l"]]}
 FRASES_MES = {}
 for k, fr in FRASE_CACHE.items():
     if not fr: continue
@@ -1311,6 +1356,12 @@ for f in fd.glob("*.json"):
     if f.stem not in FRASES_MES: f.unlink()
 for mes, dias in FRASES_MES.items():
     (fd / f"{mes}.json").write_text(json.dumps(dias, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+ld = assets / "leituras"
+ld.mkdir(exist_ok=True)
+for f in ld.glob("*.json"):
+    if f.stem not in LEIT_MES: f.unlink()
+for mes, dias in LEIT_MES.items():
+    (ld / f"{mes}.json").write_text(json.dumps(dias, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 # lastmod só muda quando o conteúdo da página muda
 lm_file = SRC / "lastmod.json"

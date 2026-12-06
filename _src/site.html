@@ -211,6 +211,15 @@ h2[id],h3[id]{scroll-margin-top:5rem}
 .cnbb-frame{display:block;width:100%;height:min(85vh,1100px);border:1px solid var(--line);background:#fff;margin-top:.5rem}
 .cnbb-box{display:flex;flex-direction:column;gap:.75rem}
 .cnbb-box label{cursor:pointer;font-family:var(--ui);font-size:.92rem;color:var(--muted)}
+.lit-today h2{margin:.2rem 0 0}
+.lit-tags{display:flex;flex-wrap:wrap;gap:.35rem .5rem;margin:0;font-family:var(--ui);font-size:.88rem;color:var(--muted)}
+.lit-tags>span{border:1px solid var(--line);border-radius:999px;padding:.15rem .65rem}
+.lit-tags b{font-weight:600;color:var(--ink,inherit)}
+.lit-refs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem .8rem}
+.lit-refs[hidden]{display:none}
+.lit-refs li{display:flex;flex-direction:column;gap:.05rem;border-left:3px solid var(--edge);padding:.15rem 0 .15rem .7rem}
+.lit-refs .k{font-family:var(--ui);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lit-refs a,.lit-refs .v{font-size:1.08rem;font-weight:500}
 .sform{display:flex;flex-direction:column;gap:1rem;max-width:40rem}
 .sform[hidden]{display:none}
 .sform .field{display:flex;flex-direction:column;gap:.35rem}
@@ -607,24 +616,17 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
 <!-- LITURGIA DIÁRIA -->
 <section class="view" data-view="liturgia">
   <div class="stack"><h1>Liturgia diária</h1><p class="lede">As leituras da Missa de hoje, conforme o Lecionário da CNBB, e como a Igreja distribui a Palavra de Deus ao longo do ano.</p></div>
-  <div class="today" aria-live="polite">
+  <div class="today lit-today" id="leituras" aria-live="polite">
     <div class="date" id="l-date">Hoje</div>
     <div class="season" id="l-day">Tempo Comum</div>
-    <div class="facts">
-      <div class="fact"><span>Tempo litúrgico</span><strong id="l-season">Tempo Comum</strong></div>
-      <div class="fact"><span>Cor litúrgica</span><strong><i class="swatch"></i><span id="l-color" style="all:unset">Verde</span></strong></div>
-      <div class="fact"><span>Ano dos domingos</span><strong id="l-sun">Ano A</strong></div>
-      <div class="fact"><span>Ano dos dias de semana</span><strong id="l-fer">Ano par (II)</strong></div>
-    </div>
-    <p class="r">Calculado pelo calendário litúrgico do Brasil, com os tempos, as solenidades e as festas. Memórias de santos podem mudar a celebração e a cor da Missa; a página da CNBB abaixo traz a celebração exata.</p>
-  </div>
-  <div class="block" id="leituras"><h2>Leituras de hoje</h2>
-    <p>O texto das leituras, do salmo e do Evangelho é o do Lecionário publicado pela CNBB, que reserva os direitos de reprodução. Por isso o Catholicam não copia o texto: mostra a página oficial da CNBB, do jeito que ela mesma publica.</p>
+    <p class="lit-tags"><span><i class="swatch"></i><span id="l-color">Verde</span></span><span id="l-season">Tempo Comum</span><span>Domingos: <b id="l-sun">Ano A</b></span><span>Semana: <b id="l-fer">Ano par (II)</b></span></p>
+    <h2>Leituras de hoje</h2>
+    <ul class="lit-refs" id="l-refs" hidden></ul>
     <div class="cnbb-box" id="cnbb-box">
-      <p class="note">A página da CNBB vem do site dela (liturgiadiaria.edicoescnbb.com.br) e usa estatísticas de visita do Google. Ela só é carregada se você pedir.</p>
-      <div class="controls"><button class="btn" id="cnbb-load" type="button">Mostrar as leituras da CNBB</button><a class="btn ghost" href="https://liturgiadiaria.edicoescnbb.com.br/" target="_blank" rel="noopener noreferrer">Abrir no site da CNBB</a></div>
-      <label><input type="checkbox" id="cnbb-auto"> Carregar sempre neste aparelho</label>
+      <div class="controls"><button class="btn" id="cnbb-load" type="button">Ler as leituras aqui</button><a class="btn ghost" href="https://liturgiadiaria.edicoescnbb.com.br/" target="_blank" rel="noopener noreferrer">Abrir no site da CNBB</a></div>
+      <label><input type="checkbox" id="cnbb-auto"> Abrir sempre as leituras neste aparelho</label>
     </div>
+    <p class="note">O texto das leituras é o do Lecionário da CNBB, que reserva os direitos de reprodução; por isso o Catholicam mostra a página oficial da CNBB (liturgiadiaria.edicoescnbb.com.br), que usa estatísticas de visita do Google e só abre quando você pede. Depois do primeiro pedido, ela abre sozinha neste aparelho. As citações acima levam ao trecho na <a href="/biblia/">Bíblia do site</a>, em outra tradução.</p>
   </div>
 <div class="block about" id="about-liturgia"><h2>Entenda</h2><h3>O que é a liturgia diária</h3><p>Em cada Missa a Igreja proclama trechos da Sagrada Escritura escolhidos para aquele dia. A escolha não é livre: está no Lecionário, o livro das leituras da Missa, organizado para que em alguns anos os fiéis ouçam as partes mais importantes de toda a Bíblia. O Concílio Vaticano II pediu que a mesa da Palavra de Deus fosse preparada com mais abundância, e o Lecionário atual foi publicado em 1969, com segunda edição em 1981.</p><p>No Brasil, os lecionários em português são aprovados e publicados pela CNBB. É o mesmo texto lido nas paróquias, e por isso a liturgia diária da CNBB é a referência para preparar a Missa ou rezar com as leituras do dia.</p>
 <h3>Como se organizam as leituras</h3>
@@ -992,7 +994,29 @@ var EVG={A:"Mateus",B:"Marcos",C:"Lucas"};
       [(y-1)+"–"+y,("0"+a.getDate()).slice(-2)+"/"+("0"+(a.getMonth()+1)).slice(-2)+"/"+a.getFullYear(),"Ano "+c[0]+" ("+EVG[c[0]]+")",c[1]==="I"?"Ano I (ímpar)":"Ano II (par)"]
       .forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
       if(y===y0)tr.className="next";tb.appendChild(tr)}}
-  /* Página oficial da CNBB: só é carregada quando a pessoa pede */
+  /* Celebração, cor e citações das leituras do dia (geradas pelo build.py em /assets/leituras/, sem o texto do Lecionário) */
+  var refs=document.getElementById("l-refs");
+  if(refs&&window.fetch){
+    var mm=now.getMonth()+1;
+    fetch("/assets/leituras/"+now.getFullYear()+"-"+(mm<10?"0":"")+mm+".json").then(function(r){return r.ok?r.json():null}).then(function(j){
+      var e=j&&j[now.getDate()];if(!e||!e.l||!e.l.length)return;
+      if(e.n)day.textContent=e.n;
+      var cor=(e.c||"").toLowerCase();
+      if(/^(verde|roxo|branco|vermelho|rosa|preto)$/.test(cor)){$("l-color").textContent=e.c;document.documentElement.setAttribute("data-season",cor)}
+      refs.textContent="";
+      e.l.forEach(function(it){
+        var li=document.createElement("li"),k=document.createElement("span");k.className="k";k.textContent=it[0];li.appendChild(k);
+        var v=document.createElement("span");v.className="v";
+        it[1].forEach(function(r,i){
+          if(i)v.appendChild(document.createTextNode(" ou "));
+          if(r[1]){var a=document.createElement("a");a.href=r[1];a.textContent=r[0];v.appendChild(a)}else v.appendChild(document.createTextNode(r[0]));
+        });
+        li.appendChild(v);refs.appendChild(li);
+      });
+      refs.hidden=false;
+    })["catch"](function(){});
+  }
+  /* Página oficial da CNBB: só é carregada quando a pessoa pede; depois do primeiro pedido, abre sozinha neste aparelho */
   var box=document.getElementById("cnbb-box"),btn=document.getElementById("cnbb-load"),auto=document.getElementById("cnbb-auto"),KEY="cath-cnbb";
   if(!box||!btn)return;
   function load(){
@@ -1007,7 +1031,7 @@ var EVG={A:"Mateus",B:"Marcos",C:"Lucas"};
   }
   try{auto.checked=localStorage.getItem(KEY)==="1"}catch(e){}
   auto.addEventListener("change",function(){try{if(auto.checked)localStorage.setItem(KEY,"1");else localStorage.removeItem(KEY)}catch(e){}if(auto.checked)load()});
-  btn.addEventListener("click",load);
+  btn.addEventListener("click",function(){auto.checked=true;try{localStorage.setItem(KEY,"1")}catch(e){}load()});
   if(auto.checked)load();
 })();
 
