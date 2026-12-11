@@ -919,6 +919,24 @@ for k in PRAYERS:
     if k in IN_ROSARY:
         extra += '<p>Esta oração faz parte do <a href="/terco/">Santo Terço</a>. Reze o terço guiado, conta por conta.</p>'
     more = ""
+    if k == "misericordia":  # terço guiado conta por conta, como em /terco/ (o script em site.js monta os passos)
+        more += ('<div class="stack"><h2 id="rezar">Rezar o Terço da Misericórdia conta por conta</h2>'
+                 '<p>Pegue um terço comum e avance uma conta por vez.</p></div>\n'
+                 '<div class="rosary">\n    <div class="bar"><i id="dm-bar"></i></div>\n    <div class="step" id="dm-step"></div>\n'
+                 '    <h3 id="dm-title">Sinal da Cruz</h3>\n    <p class="r" id="dm-rubric"></p>\n'
+                 '    <div class="beads" id="dm-beads" aria-hidden="true"></div>\n    <p class="text" id="dm-text"></p>\n'
+                 '    <div class="controls">\n      <button class="btn ghost" id="dm-prev" type="button">Voltar</button>\n'
+                 '      <button class="btn" id="dm-next" type="button">Próxima conta</button>\n    </div>\n  </div>\n'
+                 '<div class="block"><h2 id="passo-a-passo">Como rezar o Terço da Misericórdia passo a passo</h2><ol>'
+                 f'<li>Faça o <a href="{purl("sinal")}">Sinal da Cruz</a>. Na primeira conta, reze um <a href="{purl("pai")}">Pai Nosso</a>; '
+                 f'depois, uma <a href="{purl("ave")}">Ave Maria</a> e o <a href="{purl("credo")}">Creio em Deus Pai</a>.</li>'
+                 '<li>Na conta grande de cada dezena, onde no terço se reza o Pai Nosso: “Eterno Pai, eu vos ofereço o Corpo e o Sangue, '
+                 'a Alma e a Divindade de vosso diletíssimo Filho, Nosso Senhor Jesus Cristo, em expiação dos nossos pecados e dos do mundo inteiro.”</li>'
+                 '<li>Nas dez contas pequenas, onde se rezam as Ave-Marias: “Pela sua dolorosa Paixão, tende misericórdia de nós e do mundo inteiro.”</li>'
+                 '<li>Faça o mesmo nas outras quatro dezenas: são cinco ao todo.</li>'
+                 '<li>No fim, reze três vezes: “Deus Santo, Deus Forte, Deus Imortal, tende piedade de nós e do mundo inteiro.” '
+                 'Termine com “Jesus, eu confio em vós!” e o Sinal da Cruz.</li></ol>'
+                 '<p class="r">Leva uns 10 minutos. De preferência às 15h, a hora da morte de Jesus na cruz.</p></div>\n')
     if info.get("junto"):  # orações rezadas em sequência (ex.: Glória ao Pai e Ó meu Jesus no terço)
         j = info["junto"]
         more += (f'<div class="stack"><h2 id="{slugify(j["h2"])[:60]}">{esc(j["h2"])}</h2><p>{linkify(esc(j["intro"]))}</p>'

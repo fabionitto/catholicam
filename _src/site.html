@@ -541,7 +541,7 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-family:var
       <li>No fim, reze a <a href="/oracoes/salve-rainha/">Salve Rainha</a> e termine com o Sinal da Cruz.</li>
     </ol>
     <p class="r">O Ó meu Jesus, rezado depois do Glória ao Pai de cada mistério, foi pedido por Nossa Senhora em Fátima, em 1917.</p>
-    <p>Com o mesmo terço também se reza o <a href="/oracoes/terco-da-misericordia/">Terço da Divina Misericórdia</a>, de preferência às 15h.</p></div>
+    <p>Com o mesmo terço também se reza o <a href="/oracoes/terco-da-misericordia/">Terço da Divina Misericórdia</a>, de preferência às 15h. <a href="/oracoes/terco-da-misericordia/#rezar">Rezar o Terço da Misericórdia guiado, conta por conta</a>.</p></div>
 <div class="block about" id="about-terco"><h2>Entenda</h2><h3>O que é o terço e como surgiu</h3><p>O Rosário é uma oração de contemplação: enquanto os lábios repetem a Ave Maria, o coração percorre com Maria os mistérios da vida de Jesus. Por isso São João Paulo II o chamou de compêndio do Evangelho. É uma oração centrada em Cristo.</p><p>O Rosário completo tinha 150 Ave-Marias, em paralelo com os 150 salmos; por isso foi chamado de Saltério de Nossa Senhora. Era a oração dos fiéis que não sabiam ler os salmos. O terço é a terça parte desse Rosário: cinco mistérios, cinquenta Ave-Marias. Hoje o Rosário tem vinte mistérios, mas o nome terço permaneceu.</p><p>Uma antiga tradição atribui a difusão do Rosário a São Domingos de Gusmão, que o teria recebido de Nossa Senhora. Historicamente, a oração se formou aos poucos na Idade Média e foi propagada sobretudo pelos dominicanos.</p><h2>Linha do tempo</h2><ol class="hist"><li><span class="yr">séc. XII</span><span>Fiéis rezam séries de Pai-Nossos e Ave-Marias contadas em cordões, no lugar dos 150 salmos.</span></li><li><span class="yr">séc. XIII</span><span>São Domingos (1170–1221) e a Ordem dos Pregadores; a tradição liga a eles a pregação do Rosário.</span></li><li><span class="yr">séc. XV</span><span>O dominicano Alano da Rocha difunde o Rosário e as confrarias; as Ave-Marias passam a ser unidas à meditação dos mistérios.</span></li><li><span class="yr">1569</span><span>São Pio V aprova a forma do Rosário com quinze mistérios.</span></li><li><span class="yr">1571</span><span>Vitória de Lepanto em 7 de outubro. Nasce a festa de Nossa Senhora do Rosário.</span></li><li><span class="yr">1883</span><span>Leão XIII dedica o mês de outubro ao Rosário.</span></li><li><span class="yr">1917</span><span>Em Fátima, Nossa Senhora pede que se reze o terço todos os dias.</span></li><li><span class="yr">2002</span><span>São João Paulo II acrescenta os mistérios luminosos na carta Rosarium Virginis Mariae.</span></li></ol><p class="r">Fontes: Rosarium Virginis Mariae (2002); Catecismo da Igreja Católica, 971 e 2678.</p></div>
 </section>
 
@@ -970,6 +970,35 @@ Object.keys(M).forEach(function(k){
 });
 $("r-next").addEventListener("click",function(){pos=pos===steps.length-1?0:pos+1;draw()});
 $("r-prev").addEventListener("click",function(){if(pos>0){pos--;draw()}});
+
+/* ---------- Terço da Misericórdia guiado (página /oracoes/terco-da-misericordia/) ---------- */
+(function(){
+  if(!document.getElementById("dm-next"))return;
+  var f=P.misericordia.x.split("\n\n").map(function(p){var l=p.split("\n");return l[l.length-1]});
+  var ords=["1ª","2ª","3ª","4ª","5ª"],s=[],i,j,dp=0;
+  function add(t,x,r,b){s.push({t:t,x:x,r:r||"",b:b||null})}
+  function pr(k,r){add(P[k].t,P[k].x,r)}
+  pr("sinal","Início");pr("pai","Início, na primeira conta");pr("ave","Início");pr("credo","Início, segurando o crucifixo");
+  for(j=0;j<5;j++){
+    add("Eterno Pai",f[0],ords[j]+" dezena · conta grande (do Pai Nosso)");
+    for(i=1;i<=10;i++)add("Pela sua dolorosa Paixão",f[1],ords[j]+" dezena · contas pequenas (das Ave-Marias)",[i,10]);
+  }
+  for(i=1;i<=3;i++)add("Deus Santo",f[2],"Conclusão, três vezes",[i,3]);
+  add("Jesus, eu confio em vós",f[3],"Conclusão");pr("sinal","Fim do terço");
+  function dmDraw(){
+    var c=s[dp];
+    $("dm-step").textContent="Terço da Misericórdia · passo "+(dp+1)+" de "+s.length;
+    $("dm-title").textContent=c.t;$("dm-rubric").textContent=c.r;$("dm-text").textContent=c.x;
+    var b=$("dm-beads");b.textContent="";
+    if(c.b){for(var k=1;k<=c.b[1];k++){var d=document.createElement("i");d.className="bead"+(k<=c.b[0]?" done":"");b.appendChild(d)}}
+    $("dm-bar").style.width=((dp+1)/s.length*100)+"%";
+    $("dm-prev").disabled=dp===0;
+    $("dm-next").textContent=dp===s.length-1?"Recomeçar":"Próxima conta";
+  }
+  $("dm-next").addEventListener("click",function(){dp=dp===s.length-1?0:dp+1;dmDraw()});
+  $("dm-prev").addEventListener("click",function(){if(dp>0){dp--;dmDraw()}});
+  dmDraw();
+})();
 
 /* ---------- Tempo litúrgico ---------- */
 /* O cálculo (litDay, easter, advent...) fica em /assets/lit.js, carregado no <head> de todas as páginas,

@@ -96,6 +96,35 @@ Object.keys(M).forEach(function(k){
 $("r-next").addEventListener("click",function(){pos=pos===steps.length-1?0:pos+1;draw()});
 $("r-prev").addEventListener("click",function(){if(pos>0){pos--;draw()}});
 
+/* ---------- Terço da Misericórdia guiado (página /oracoes/terco-da-misericordia/) ---------- */
+(function(){
+  if(!document.getElementById("dm-next"))return;
+  var f=P.misericordia.x.split("\n\n").map(function(p){var l=p.split("\n");return l[l.length-1]});
+  var ords=["1ª","2ª","3ª","4ª","5ª"],s=[],i,j,dp=0;
+  function add(t,x,r,b){s.push({t:t,x:x,r:r||"",b:b||null})}
+  function pr(k,r){add(P[k].t,P[k].x,r)}
+  pr("sinal","Início");pr("pai","Início, na primeira conta");pr("ave","Início");pr("credo","Início, segurando o crucifixo");
+  for(j=0;j<5;j++){
+    add("Eterno Pai",f[0],ords[j]+" dezena · conta grande (do Pai Nosso)");
+    for(i=1;i<=10;i++)add("Pela sua dolorosa Paixão",f[1],ords[j]+" dezena · contas pequenas (das Ave-Marias)",[i,10]);
+  }
+  for(i=1;i<=3;i++)add("Deus Santo",f[2],"Conclusão, três vezes",[i,3]);
+  add("Jesus, eu confio em vós",f[3],"Conclusão");pr("sinal","Fim do terço");
+  function dmDraw(){
+    var c=s[dp];
+    $("dm-step").textContent="Terço da Misericórdia · passo "+(dp+1)+" de "+s.length;
+    $("dm-title").textContent=c.t;$("dm-rubric").textContent=c.r;$("dm-text").textContent=c.x;
+    var b=$("dm-beads");b.textContent="";
+    if(c.b){for(var k=1;k<=c.b[1];k++){var d=document.createElement("i");d.className="bead"+(k<=c.b[0]?" done":"");b.appendChild(d)}}
+    $("dm-bar").style.width=((dp+1)/s.length*100)+"%";
+    $("dm-prev").disabled=dp===0;
+    $("dm-next").textContent=dp===s.length-1?"Recomeçar":"Próxima conta";
+  }
+  $("dm-next").addEventListener("click",function(){dp=dp===s.length-1?0:dp+1;dmDraw()});
+  $("dm-prev").addEventListener("click",function(){if(dp>0){dp--;dmDraw()}});
+  dmDraw();
+})();
+
 /* ---------- Tempo litúrgico ---------- */
 /* O cálculo (litDay, easter, advent...) fica em /assets/lit.js, carregado no <head> de todas as páginas,
    que também já aplica a cor litúrgica do dia ao site (data-season). */
