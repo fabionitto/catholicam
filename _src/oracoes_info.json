@@ -529,5 +529,71 @@
   ],
   "quando": "Depois da comunhão, em ação de graças.",
   "latim": "Anima Christi, sanctifica me.\nCorpus Christi, salva me.\nSanguis Christi, inebria me.\nAqua lateris Christi, lava me.\nPassio Christi, conforta me.\nO bone Iesu, exaudi me.\nIntra tua vulnera absconde me.\nNe permittas me separari a te.\nAb hoste maligno defende me.\nIn hora mortis meae voca me,\net iube me venire ad te,\nut cum Sanctis tuis laudem te\nin saecula saeculorum. Amen."
+ },
+ "misericordia": {
+  "titulo": "Terço da Misericórdia: como rezar e oração completa",
+  "h1": "Terço da Divina Misericórdia",
+  "descricao": "Como rezar o Terço da Divina Misericórdia conta por conta: “Eterno Pai, eu vos ofereço…” e “Pela sua dolorosa Paixão…”. Origem com Santa Faustina e as 15h.",
+  "nomes": [
+   "Terço da Divina Misericórdia",
+   "Coroinha da Misericórdia",
+   "Terço das 15h",
+   "Terço de Santa Faustina"
+  ],
+  "historia": [
+   "O Terço da Divina Misericórdia foi ensinado por Jesus a Santa Faustina Kowalska, religiosa polonesa da Congregação das Irmãs de Nossa Senhora da Misericórdia, em setembro de 1935, em Vilnius. Ela anotou a oração e o modo de rezá-la no seu Diário.",
+   "Faustina morreu em 1938, aos 33 anos. São João Paulo II a canonizou em 30 de abril de 2000 e, no mesmo dia, instituiu para toda a Igreja o Domingo da Divina Misericórdia, o segundo domingo da Páscoa.",
+   "O centro da oração é oferecer ao Pai o próprio Cristo, morto e ressuscitado, pedindo misericórdia para nós e para o mundo inteiro. O “Deus Santo, Deus Forte, Deus Imortal” do final é o antigo Triságio, rezado há séculos na liturgia da Sexta-feira Santa."
+  ],
+  "quando": "De preferência às 15h, hora da morte de Jesus na cruz; em qualquer momento do dia, junto a um doente ou moribundo e, como novena, da Sexta-feira Santa ao Domingo da Misericórdia.",
+  "latim": "Pater aeterne, offero tibi Corpus et Sanguinem, Animam et Divinitatem dilectissimi Filii tui, Domini nostri Iesu Christi, in propitiatione pro peccatis nostris et totius mundi.\nPro dolorosa eius passione, miserere nobis et totius mundi.\nSanctus Deus, Sanctus Fortis, Sanctus Immortalis, miserere nobis et totius mundi.",
+  "faq": [
+   [
+    "Como rezar o Terço da Divina Misericórdia?",
+    "Com um terço comum. Comece com o Sinal da Cruz, um Pai Nosso, uma Ave Maria e o Creio. Em cada conta grande reze “Eterno Pai, eu vos ofereço o Corpo e o Sangue, a Alma e a Divindade…” e, nas dez contas pequenas, “Pela sua dolorosa Paixão, tende misericórdia de nós e do mundo inteiro”. Depois das cinco dezenas, reze três vezes “Deus Santo, Deus Forte, Deus Imortal, tende piedade de nós e do mundo inteiro”."
+   ],
+   [
+    "Por que o Terço da Misericórdia é rezado às 15h?",
+    "Porque foi às três horas da tarde que Jesus morreu na cruz. Santa Faustina chama esse momento de Hora da Misericórdia e conta que Jesus pediu para, nessa hora, se lembrar da sua Paixão. Mas o terço pode ser rezado a qualquer hora."
+   ],
+   [
+    "Quanto tempo leva o Terço da Misericórdia?",
+    "Uns 10 minutos, menos que o terço mariano, porque as invocações são curtas."
+   ],
+   [
+    "Quais são as orações das contas grandes e das contas pequenas?",
+    "Nas contas grandes, onde se reza o Pai Nosso no terço comum: “Eterno Pai, eu vos ofereço o Corpo e o Sangue, a Alma e a Divindade de vosso diletíssimo Filho, Nosso Senhor Jesus Cristo, em expiação dos nossos pecados e dos do mundo inteiro.” Nas contas pequenas, das Ave-Marias: “Pela sua dolorosa Paixão, tende misericórdia de nós e do mundo inteiro.”"
+   ],
+   [
+    "Precisa de um terço especial?",
+    "Não. Usa-se o mesmo terço de Nossa Senhora, com cinco dezenas. Quem não tem terço pode contar nos dedos."
+   ],
+   [
+    "O que é a novena da Divina Misericórdia?",
+    "É rezar o Terço da Misericórdia durante nove dias, da Sexta-feira Santa ao sábado antes do Domingo da Divina Misericórdia, o segundo domingo da Páscoa, com uma intenção própria em cada dia, como Santa Faustina deixou registrado."
+   ]
+  ],
+  "veja": [
+   [
+    "Como rezar o terço mariano passo a passo",
+    "/terco/"
+   ],
+   [
+    "Pai Nosso",
+    "/oracoes/pai-nosso/"
+   ],
+   [
+    "Ave Maria",
+    "/oracoes/ave-maria/"
+   ],
+   [
+    "Credo (Creio em Deus Pai)",
+    "/oracoes/credo/"
+   ],
+   [
+    "Calendário litúrgico: Páscoa e datas móveis",
+    "/calendario/"
+   ]
+  ]
  }
 }

@@ -87,7 +87,7 @@ PRAYERS = {
  "credo": "credo", "salve": "salve-rainha", "fatima": "o-meu-jesus", "anjo": "santo-anjo",
  "contricao": "ato-de-contricao", "espirito": "vinde-espirito-santo", "miguel": "sao-miguel-arcanjo",
  "angelus": "angelus", "regina": "regina-caeli", "lembrai": "lembrai-vos", "protecao": "a-vossa-protecao",
- "consagracao": "consagracao-a-nossa-senhora", "alma": "alma-de-cristo",
+ "consagracao": "consagracao-a-nossa-senhora", "alma": "alma-de-cristo", "misericordia": "terco-da-misericordia",
 }
 for _k, _v in INFO.items():
     for _c in ("titulo", "h1", "descricao", "historia", "quando"):

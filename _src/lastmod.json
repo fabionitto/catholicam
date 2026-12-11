@@ -24,12 +24,12 @@
   "date": "2026-12-01"
  },
  "/oracoes/": {
-  "hash": "6cf480a713e07a82",
-  "date": "2026-12-01"
+  "hash": "dd77b45f6c05f8c4",
+  "date": "2026-12-11"
  },
  "/terco/": {
-  "hash": "4442582cce43c9e2",
-  "date": "2026-12-01"
+  "hash": "04fcb13c6b669582",
+  "date": "2026-12-11"
  },
  "/biblia/": {
   "hash": "5ab12b607b14109e",
@@ -164,16 +164,16 @@
   "date": "2026-12-01"
  },
  "/oracoes/o-meu-jesus/": {
-  "hash": "7658ecb6aea84b15",
-  "date": "2026-12-01"
+  "hash": "6888bffc3923bd9f",
+  "date": "2026-12-11"
  },
  "/oracoes/santo-anjo/": {
   "hash": "ed391e4fa52e5163",
   "date": "2026-12-01"
  },
  "/oracoes/ato-de-contricao/": {
-  "hash": "79e33606ffaf7b23",
-  "date": "2026-12-01"
+  "hash": "beeb798b003416ac",
+  "date": "2026-12-11"
  },
  "/oracoes/vinde-espirito-santo/": {
   "hash": "ea9ce83572c8ce2c",
@@ -204,8 +204,12 @@
   "date": "2026-12-01"
  },
  "/oracoes/alma-de-cristo/": {
-  "hash": "dd9e7b454b5d95b5",
-  "date": "2026-12-01"
+  "hash": "738c008611aacf3e",
+  "date": "2026-12-11"
+ },
+ "/oracoes/terco-da-misericordia/": {
+  "hash": "ff8f8b317b8d5e35",
+  "date": "2026-12-11"
  },
  "/salmos/1/": {
   "hash": "a76244374af987df",

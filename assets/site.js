@@ -22,10 +22,11 @@ P.lembrai={t:"Lembrai-vos",x:"Lembrai-vos, ó piíssima Virgem Maria, que nunca 
 P.protecao={t:"À vossa proteção",x:"À vossa proteção recorremos, santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita. Amém."};
 P.consagracao={t:"Consagração a Nossa Senhora",x:"Ó minha Senhora, ó minha Mãe, eu me ofereço todo a vós, e em prova da minha devoção para convosco, vos consagro neste dia meus olhos, meus ouvidos, minha boca, meu coração e inteiramente todo o meu ser. E porque assim sou vosso, ó incomparável Mãe, guardai-me e defendei-me como coisa e propriedade vossa. Amém."};
 P.alma={t:"Alma de Cristo",r:"Tradicionalmente rezada depois da comunhão.",x:"Alma de Cristo, santificai-me.\nCorpo de Cristo, salvai-me.\nSangue de Cristo, inebriai-me.\nÁgua do lado de Cristo, lavai-me.\nPaixão de Cristo, confortai-me.\nÓ bom Jesus, ouvi-me.\nDentro de vossas chagas, escondei-me.\nNão permitais que eu me separe de vós.\nDo espírito maligno, defendei-me.\nNa hora da minha morte, chamai-me e mandai-me ir para vós, para que com vossos santos vos louve por todos os séculos dos séculos. Amém."};
+P.misericordia={t:"Terço da Misericórdia",r:"Reza-se num terço comum, de preferência às 15h, a Hora da Misericórdia. No início: Pai Nosso, Ave Maria e Creio.",x:"Nas contas do Pai Nosso, uma vez antes de cada dezena:\nEterno Pai, eu vos ofereço o Corpo e o Sangue, a Alma e a Divindade de vosso diletíssimo Filho, Nosso Senhor Jesus Cristo, em expiação dos nossos pecados e dos do mundo inteiro.\n\nNas dez contas da Ave Maria:\nPela sua dolorosa Paixão, tende misericórdia de nós e do mundo inteiro.\n\nNo fim, três vezes:\nDeus Santo, Deus Forte, Deus Imortal, tende piedade de nós e do mundo inteiro.\n\nJesus, eu confio em vós!"};
 var groups=[
  ["Orações de todo dia",["sinal","pai","ave","gloria","credo","anjo"]],
  ["A Nossa Senhora",["salve","angelus","regina","lembrai","protecao","consagracao"]],
- ["A Jesus Cristo",["alma","contricao","fatima"]],
+ ["A Jesus Cristo",["misericordia","alma","contricao","fatima"]],
  ["Ao Espírito Santo e aos anjos",["espirito","miguel"]]
 ];
 var box=$("prayers"),cats=$("p-cats");
