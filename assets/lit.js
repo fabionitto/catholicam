@@ -107,7 +107,37 @@ var LIT_NOW=(function(){
   return n;
 })();
 var LIT=litDay(LIT_NOW);
-(function(){
+/* O cálculo acima não conhece as memórias e algumas festas (ex.: Guadalupe, 12/12). A cor oficial do dia vem do
+   calendário da liturgia diária que o build guarda em /assets/leituras/AAAA-MM.json (a mesma fonte da página
+   /liturgia/). O mês fica guardado no aparelho, para a cor certa já nascer com a página; sem ele, vale o cálculo
+   e a cor é corrigida quando o arquivo chega. Ao mudar, avisa as páginas com o evento "cath-lit" no document. */
+function litApply(){
   var r=document.documentElement;r.setAttribute("data-season",LIT.c);
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",LIT_META[LIT.c]);
+}
+(function(){
+  var calc=LIT,y=LIT_NOW.getFullYear(),mo=LIT_NOW.getMonth()+1,d=LIT_NOW.getDate();
+  var ym=y+"-"+(mo<10?"0":"")+mo,key="cath-lit-"+ym,ls=null;
+  try{ls=window.localStorage}catch(e){}
+  function use(j){
+    var e=j&&j[d],c=e&&(e.c||"").toLowerCase();
+    /* 24/12: o arquivo traz a Missa da Noite de Natal, mas o dia ainda é do Advento */
+    if(!c||!LIT_NAMES[c]||/Missa da Noite|Vig[ií]lia/i.test(e.n||""))return false;
+    var n={n:e.n||calc.n,s:calc.s,c:c,alt:c===calc.c?calc.alt:"",r:calc.r,k:c===calc.c?calc.k:LIT_NAMES[c],fonte:"calendario"};
+    var mudou=n.c!==LIT.c||n.n!==LIT.n;LIT=n;
+    if(mudou){litApply();try{document.dispatchEvent(new CustomEvent("cath-lit"))}catch(x){}}
+    return true;
+  }
+  var guardado=null;
+  try{guardado=ls&&JSON.parse(ls.getItem(key)||"null")}catch(e){}
+  if(guardado&&guardado.j)use(guardado.j);
+  litApply();
+  if((!guardado||Date.now()-guardado.t>864e5)&&window.fetch){
+    fetch("/assets/leituras/"+ym+".json").then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j)return;
+      try{if(ls){for(var i=ls.length-1;i>=0;i--){var k=ls.key(i);if(k&&k.indexOf("cath-lit-")===0&&k!==key)ls.removeItem(k)}
+        ls.setItem(key,JSON.stringify({t:Date.now(),j:j}))}}catch(e){}
+      use(j);
+    })["catch"](function(){});
+  }
 })();

@@ -131,6 +131,11 @@ $("r-prev").addEventListener("click",function(){if(pos>0){pos--;draw()}});
 var now=LIT_NOW,L=LIT,todaySet=byDay[now.getDay()];
 try{$("t-date").textContent=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){}
 $("t-season").textContent=L.n;$("t-color").textContent=L.k;$("t-myst").textContent=M[todaySet].n;
+/* lit.js pode corrigir a celebração e a cor depois (calendário oficial do dia): atualiza os textos */
+document.addEventListener("cath-lit",function(){
+  L=LIT;$("t-season").textContent=L.n;$("t-color").textContent=L.k;
+  var ld=document.getElementById("l-day");if(ld){ld.textContent=L.n;$("l-color").textContent=L.k}
+});
 $("t-pray").addEventListener("click",function(){location.href="/terco/"});
 setSet(todaySet);
 
@@ -157,8 +162,7 @@ var EVG={A:"Mateus",B:"Marcos",C:"Lucas"};
     fetch("/assets/leituras/"+now.getFullYear()+"-"+(mm<10?"0":"")+mm+".json").then(function(r){return r.ok?r.json():null}).then(function(j){
       var e=j&&j[now.getDate()];if(!e||!e.l||!e.l.length)return;
       if(e.n)day.textContent=e.n;
-      var cor=(e.c||"").toLowerCase();
-      if(/^(verde|roxo|branco|vermelho|rosa|preto)$/.test(cor)){$("l-color").textContent=e.c;document.documentElement.setAttribute("data-season",cor)}
+      /* a cor do dia (e.c) já foi aplicada ao site pelo /assets/lit.js, que lê este mesmo arquivo */
       refs.textContent="";
       e.l.forEach(function(it){
         var li=document.createElement("li"),k=document.createElement("span");k.className="k";k.textContent=it[0];li.appendChild(k);
