@@ -357,13 +357,18 @@
  "contricao": {
   "titulo": "Ato de Contrição: oração completa para a Confissão",
   "h1": "Ato de Contrição",
-  "descricao": "O Ato de Contrição completo, nas duas versões usadas no Brasil: “Meu Deus, eu me arrependo” e “Senhor meu Jesus Cristo”. Para a Confissão e a noite.",
+  "descricao": "O Ato de Contrição completo: “Meu Deus, porque sois infinitamente bom”, “Meu Deus, eu me arrependo” e “Senhor meu Jesus Cristo”. Para a Confissão e a noite.",
   "nomes": [
    "Ato de Arrependimento",
    "Oração de Contrição",
+   "Meu Deus, porque sois infinitamente bom",
    "Meu Deus, eu me arrependo"
   ],
   "versoes": [
+   [
+    "Versão curta",
+    "Meu Deus, eu me arrependo de todo o coração de vos ter ofendido, porque sois tão bom e amável. Prometo, com a vossa graça, nunca mais pecar. Meu Jesus, misericórdia!"
+   ],
    [
     "Versão longa",
     "Senhor meu Jesus Cristo, Deus e Homem verdadeiro, Criador e Redentor meu, por serdes vós quem sois, sumamente bom e digno de ser amado sobre todas as coisas, e porque vos amo e estimo, pesa-me, Senhor, de todo o meu coração, de vos ter ofendido; e proponho firmemente, ajudado com os auxílios da vossa divina graça, emendar-me e nunca mais vos tornar a ofender; e espero alcançar o perdão das minhas culpas pela vossa infinita misericórdia. Amém."
